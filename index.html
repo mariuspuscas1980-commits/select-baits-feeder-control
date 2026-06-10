@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<!-- Feeder Control GitHub Pages build | V7 NEW LICENSE SECRET -->
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Feeder Control PRO | V7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#06090a;
+      --bg2:#0b1113;
+      --card:#111a1d;
+      --card2:#162225;
+      --line:#25383d;
+      --text:#eef7f4;
+      --soft:#b9cac6;
+      --muted:#7f9692;
+      --accent:#d8f35a;
+      --accent2:#49e1a2;
+      --warn:#ffcc66;
+      --danger:#ff6969;
+      --blue:#63b3ff;
+      --shadow:0 20px 60px rgba(0,0,0,.38);
+      --radius:22px;
+      --bottom:env(safe-area-inset-bottom);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; min-height:100%; background:var(--bg); color:var(--text); font-family:Syne,system-ui,sans-serif;}
+    body{
+      background:
+        radial-gradient(circle at 18% -8%, rgba(216,243,90,.16), transparent 30%),
+        radial-gradient(circle at 98% 12%, rgba(73,225,162,.10), transparent 30%),
+        linear-gradient(180deg,#061012 0%,#06090a 48%,#030606 100%);
+      padding-bottom:calc(92px + var(--bottom));
+    }
+    button,input,select,textarea{font:inherit}
+    button{border:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+    .app{width:min(1120px,100%); margin:0 auto; padding:14px}
+    .top{
+      position:sticky; top:0; z-index:10; margin:-14px -14px 12px; padding:14px 14px 10px;
+      background:rgba(6,9,10,.82); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .brand{display:flex; justify-content:space-between; gap:12px; align-items:flex-start}
+    h1{font-family:Barlow Condensed,sans-serif; margin:0; font-size:34px; line-height:.95; letter-spacing:.5px; text-transform:uppercase; white-space:nowrap}
+    .subtitle{display:none}
+    .pill{
+      flex:0 0 auto; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--soft);
+      border-radius:999px; padding:8px 10px; font-family:JetBrains Mono,monospace; font-size:11px; white-space:nowrap;
+    }
+    .stats3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
+
+    .brand-watermark{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background-image:url("background-select-baits.webp");
+      background-repeat:no-repeat;
+      background-position:center 52%;
+      background-size:min(78vw, 1080px);
+      opacity:.115;
+      filter:drop-shadow(0 0 14px rgba(0,0,0,.18)) contrast(1.03) saturate(1.04);
+    }
+    .app{position:relative; z-index:1;}
+    .brand-main{display:flex; align-items:flex-start; gap:12px; min-width:0;}
+    .brand-logo{
+      width:70px;
+      height:70px;
+      object-fit:contain;
+      flex:0 0 auto;
+      filter:drop-shadow(0 8px 20px rgba(0,0,0,.35));
+      border-radius:14px;
+      background:rgba(255,255,255,.02);
+    }
+    .team-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:4px;
+      padding:7px 10px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:var(--soft);
+      font-family:JetBrains Mono,monospace;
+      font-size:11px;
+      letter-spacing:.2px;
+      max-width:100%;
+      white-space:nowrap;
+    }
+    .team-tag b{color:var(--accent); font-weight:700;}
+
+    .brand-meta-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:4px;
+      flex-wrap:wrap;
+    }
+    .brand-meta-row .team-tag{margin-top:0;}
+    .brand-meta-row .pro-mini-badge{margin:0;}
+    @media(max-width:640px){
+      .brand-meta-row{gap:8px;}
+    }
+
+    @media(max-width:640px){
+      .brand-logo{width:54px;height:54px}
+      .brand-main{gap:10px}
+      .team-tag{font-size:10px; padding:6px 8px}
+      .brand-watermark{
+        background-size:min(92vw, 880px);
+        opacity:.13;
+        background-position:center 56%;
+      }
+    }
+
+    .stat{
+      border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+      border-radius:16px; padding:10px; min-height:62px;
+    }
+    .stat span{display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.65px}
+    .stat strong{display:block; font-family:JetBrains Mono,monospace; font-size:17px; margin-top:5px; line-height:1.1}
+    .panel{
+      border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg,rgba(17,26,29,.98),rgba(9,15,17,.98));
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; margin:12px 0;
+    }
+    .title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+    h2{font-family:Barlow Condensed,sans-serif; text-transform:uppercase; font-size:27px; letter-spacing:.4px; margin:0}
+    h3{font-family:Barlow Condensed,sans-serif; text-transform:uppercase; font-size:24px; margin:0}
+    .small{font-family:JetBrains Mono,monospace; color:var(--muted); font-size:11px}
+    .grid{display:grid; gap:10px}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .btn{
+      min-height:50px; border-radius:16px; padding:12px 14px; background:var(--accent); color:#081011;
+      font-family:Barlow Condensed,sans-serif; font-weight:900; font-size:21px; text-transform:uppercase; letter-spacing:.45px;
+      box-shadow:0 14px 34px rgba(216,243,90,.14);
+    }
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn.secondary{background:#172326; color:var(--text); border:1px solid var(--line); box-shadow:none}
+    .btn.ghost{background:transparent; color:var(--soft); border:1px solid var(--line); box-shadow:none}
+    .btn.ok{background:var(--accent2); color:#03140d}
+    .btn.warn{background:var(--warn); color:#181004}
+    .btn.danger{background:var(--danger); color:#240607}
+    .btn.blue{background:var(--blue); color:#06111a}
+    .btn.mini{min-height:42px; padding:9px 10px; font-size:17px; border-radius:14px}
+    .btn[disabled]{opacity:.45; filter:saturate(.3)}
+    label{display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.65px; margin:0 0 6px}
+    input,select,textarea{
+      width:100%; border:1px solid var(--line); background:#081012; color:var(--text); border-radius:15px;
+      padding:13px 12px; min-height:48px; outline:none; font-family:JetBrains Mono,monospace; font-size:14px;
+    }
+    textarea{min-height:92px; resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:rgba(216,243,90,.66); box-shadow:0 0 0 3px rgba(216,243,90,.08)}
+    .setup{display:block}
+    .setup.hidden{display:none}
+    .main{display:none}
+    .main.active{display:block}
+    .tabs{
+      position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:repeat(7,minmax(64px,1fr)); gap:6px; overflow-x:auto;
+      padding:8px 9px calc(8px + var(--bottom)); background:rgba(6,9,10,.92); backdrop-filter:blur(18px);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .tab{
+      min-height:55px; border-radius:16px; background:#11191b; color:var(--muted); border:1px solid rgba(255,255,255,.07);
+      display:grid; place-items:center; gap:2px; font-size:9px; text-transform:uppercase; letter-spacing:.5px;
+    }
+    .tab b{font-family:Barlow Condensed,sans-serif; font-size:18px; color:inherit; line-height:1}
+    .tab.active{background:rgba(216,243,90,.14); color:var(--accent); border-color:rgba(216,243,90,.35)}
+    .tab-panel{display:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .mount-card,.history-card{border:1px solid rgba(255,255,255,.08); border-radius:20px; background:linear-gradient(180deg,#132023,#0c1315); padding:12px; margin-bottom:10px}
+    .section-title-small{font-family:Barlow Condensed,sans-serif; font-size:22px; text-transform:uppercase; margin:4px 0 10px}
+    .tab-panel.active{display:block}
+    .live-hero{
+      display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; padding:14px; border-radius:22px;
+      background:linear-gradient(135deg,rgba(216,243,90,.14),rgba(73,225,162,.05) 52%,rgba(255,255,255,.03));
+      border:1px solid rgba(216,243,90,.18);
+    }
+    .active-spot{font-family:Barlow Condensed,sans-serif; font-size:48px; line-height:.92; text-transform:uppercase; margin:0}
+    .timer-main{font-family:JetBrains Mono,monospace; font-size:27px; font-weight:800; text-align:right}
+    .notice{
+      margin-top:10px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04); border-radius:16px;
+      padding:11px 12px; color:var(--soft); font-size:13px; line-height:1.45;
+    }
+    .notice.warn{border-color:rgba(255,204,102,.3); color:#ffdf9c; background:rgba(255,204,102,.07)}
+    .notice.danger{border-color:rgba(255,105,105,.35); color:#ffb0b0; background:rgba(255,105,105,.08)}
+    .quick-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+    .quick-actions .btn:first-child{grid-column:1/-1; min-height:62px; font-size:28px}
+    .spot-card,.keep-card,.log-row{
+      border:1px solid rgba(255,255,255,.08); border-radius:20px; background:linear-gradient(180deg,#132023,#0c1315); padding:12px;
+    }
+    .spot-card.active{border-color:rgba(216,243,90,.6); box-shadow:0 0 0 1px rgba(216,243,90,.16)}
+    .spot-card.frozen{opacity:.78}
+    .spot-head,.keep-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .badge{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(216,243,90,.12);
+      border:1px solid rgba(216,243,90,.26); color:var(--accent); font-family:JetBrains Mono,monospace; font-weight:900
+    }
+    .name-row{display:flex; gap:10px; align-items:center}
+    .metric-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+    .metric{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:9px}
+    .metric span{display:block; color:var(--muted); font-size:10px; text-transform:uppercase}
+    .metric strong{display:block; font-family:JetBrains Mono,monospace; font-size:15px; margin-top:5px}
+    .bar{height:12px; background:#071012; border:1px solid rgba(255,255,255,.07); border-radius:999px; overflow:hidden; margin:10px 0 7px}
+    .bar > i{display:block; height:100%; width:0%; background:var(--accent2); border-radius:999px}
+    .bar.warn > i{background:var(--warn)}
+    .bar.danger > i{background:var(--danger)}
+    .kg-line{display:flex; justify-content:space-between; gap:10px; font-family:JetBrains Mono,monospace; font-size:13px}
+    .status-tag{font-family:JetBrains Mono,monospace; font-size:11px; padding:5px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+    .status-tag.ok{color:var(--accent2); border-color:rgba(73,225,162,.3); background:rgba(73,225,162,.06)}
+    .status-tag.warn{color:var(--warn); border-color:rgba(255,204,102,.3); background:rgba(255,204,102,.06)}
+    .status-tag.danger{color:var(--danger); border-color:rgba(255,105,105,.3); background:rgba(255,105,105,.06)}
+    .log-row{display:grid; gap:4px; margin-bottom:8px}
+    .log-row strong{font-size:13px}
+    .log-row span{font-family:JetBrains Mono,monospace; color:var(--muted); font-size:11px}
+    .log-actions{display:flex; gap:8px; margin-top:7px; flex-wrap:wrap}
+    .empty{color:var(--muted); text-align:center; padding:24px 10px; border:1px dashed var(--line); border-radius:18px}
+    .modal-wrap{position:fixed; inset:0; z-index:50; display:none; place-items:end center; background:rgba(0,0,0,.58); padding:14px}
+    .modal-wrap.active{display:grid}
+    .modal{width:min(560px,100%); max-height:88vh; overflow:auto; border-radius:26px; background:#0e1618; border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow); padding:14px}
+    .weight-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+    .toast{
+      position:fixed; left:14px; right:14px; bottom:calc(96px + var(--bottom)); z-index:70; transform:translateY(20px); opacity:0; pointer-events:none;
+      border:1px solid rgba(216,243,90,.28); background:rgba(18,28,30,.96); color:var(--text); border-radius:16px; padding:12px 14px;
+      font-size:13px; box-shadow:var(--shadow); transition:.22s ease;
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+    .desktop-grid{display:grid; gap:12px}
+    .hide{display:none!important}
+
+    .btn.pulse{
+      background:var(--danger);
+      color:#260607;
+      animation:pulseRecastRed .75s infinite;
+      box-shadow:0 0 0 0 rgba(255,105,105,.85), 0 18px 44px rgba(255,105,105,.35);
+    }
+    @keyframes pulseRecastRed{
+      0%{
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(255,105,105,.90), 0 18px 44px rgba(255,105,105,.35);
+      }
+      55%{
+        transform:scale(1.025);
+        box-shadow:0 0 0 16px rgba(255,105,105,0), 0 18px 44px rgba(255,105,105,.35);
+      }
+      100%{
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(255,105,105,0), 0 18px 44px rgba(255,105,105,.35);
+      }
+    }
+
+    .alarm-hint{
+      margin-top:8px;
+      font-family:JetBrains Mono,monospace;
+      font-size:11px;
+      color:var(--warn);
+    }
+
+    .pending-recast-box{
+      margin-top:10px;
+      border:1px solid rgba(216,243,90,.35);
+      background:rgba(216,243,90,.10);
+      color:var(--accent);
+      border-radius:16px;
+      padding:12px;
+      font-size:13px;
+      line-height:1.45;
+      font-family:JetBrains Mono,monospace;
+    }
+
+    @media(min-width:800px){
+      .desktop-grid{grid-template-columns:1.2fr .8fr}
+      .spots-grid{grid-template-columns:repeat(3,1fr)}
+      .keep-grid{grid-template-columns:repeat(3,1fr)}
+      .quick-actions{grid-template-columns:repeat(3,1fr)}
+      .quick-actions .btn:first-child{grid-column:auto}
+      .tabs{width:min(760px,calc(100% - 24px)); left:50%; transform:translateX(-50%); border-radius:24px 24px 0 0}
+    }
+  
+    .session-finished-banner{
+      display:none;
+      margin:10px 0 12px;
+      padding:14px 16px;
+      border-radius:18px;
+      border:1px solid rgba(255,105,105,.55);
+      background:linear-gradient(135deg,rgba(255,105,105,.20),rgba(255,204,102,.10));
+      color:#fff2f2;
+      font-family:Barlow Condensed,sans-serif;
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      text-align:center;
+      box-shadow:0 16px 40px rgba(255,105,105,.12);
+    }
+    .session-finished-banner.show{display:block}
+    .btn.dangerSoft{
+      background:rgba(255,105,105,.13);
+      color:#ffdada;
+      border:1px solid rgba(255,105,105,.42);
+    }
+    .btn.dangerSoft:active{transform:scale(.98)}
+
+  
+    .license-box{
+      margin:0 0 14px;
+      padding:16px;
+      border-radius:22px;
+      border:1px solid rgba(216,243,90,.22);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(216,243,90,.13), transparent 35%),
+        linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+      box-shadow:0 18px 50px rgba(0,0,0,.24);
+    }
+    .license-head{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .license-title{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:25px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      margin:0;
+    }
+    .license-status{
+      border-radius:999px;
+      padding:8px 10px;
+      font-family:JetBrains Mono,monospace;
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      white-space:nowrap;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .license-status.demo{background:rgba(255,204,102,.12); color:#ffe0a3; border-color:rgba(255,204,102,.35)}
+    .license-status.pro{background:rgba(73,225,162,.16); color:#b8ffe3; border-color:rgba(73,225,162,.38)}
+    .license-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .license-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .demo-lock{
+      padding:12px;
+      border-radius:16px;
+      border:1px dashed rgba(255,204,102,.38);
+      background:rgba(255,204,102,.07);
+      color:#ffe7b5;
+      font-size:13px;
+      line-height:1.45;
+      margin-top:10px;
+    }
+    .pro-only.locked{
+      opacity:.52;
+      filter:saturate(.65);
+    }
+    @media(max-width:720px){
+      .license-grid,.license-actions{grid-template-columns:1fr}
+      .license-head{align-items:flex-start}
+    }
+
+  
+    .demo-watermark{
+      display:none;
+      position:fixed;
+      right:12px;
+      bottom:calc(102px + env(safe-area-inset-bottom));
+      z-index:55;
+      pointer-events:none;
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,204,102,.16);
+      border:1px solid rgba(255,204,102,.42);
+      color:#ffe5ab;
+      font-family:JetBrains Mono,monospace;
+      font-weight:900;
+      font-size:12px;
+      box-shadow:0 14px 34px rgba(0,0,0,.34);
+      backdrop-filter:blur(12px);
+    }
+    .demo-watermark.show{display:block}
+    .license-commercial-note{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.09);
+      color:var(--soft);
+      font-size:13px;
+      line-height:1.45;
+    }
+    .license-commercial-note b{color:var(--text)}
+
+  
+    .license-box.hidden-after-pro{
+      display:none !important;
+    }
+    .pro-mini-badge{
+      display:none;
+      margin:0 0 12px;
+      padding:10px 14px;
+      border-radius:999px;
+      width:max-content;
+      max-width:100%;
+      background:rgba(73,225,162,.14);
+      border:1px solid rgba(73,225,162,.38);
+      color:#b8ffe3;
+      font-family:JetBrains Mono,monospace;
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      box-shadow:0 12px 32px rgba(73,225,162,.08);
+    }
+    .pro-mini-badge.show{
+      display:block;
+    }
+    
+  
+    .weigh-summary{
+      margin:10px 0;
+      padding:12px;
+      border-radius:16px;
+      background:rgba(73,225,162,.08);
+      border:1px solid rgba(73,225,162,.22);
+      color:#dfffee;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .btn.weighBtn{
+      background:rgba(99,179,255,.16);
+      color:#d9eeff;
+      border:1px solid rgba(99,179,255,.38);
+    }
+
+  
+    .alarm-test-row{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .btn.alarmTest{
+      background:rgba(255,204,102,.14);
+      color:#ffe2a8;
+      border:1px solid rgba(255,204,102,.38);
+    }
+
+  
+    .spot-distance-row{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+      align-items:end;
+      margin:10px 0;
+    }
+    .spot-distance-row input{
+      width:100%;
+      min-height:44px;
+    }
+    .spot-distance-row .btn{
+      min-height:44px;
+      white-space:nowrap;
+    }
+
+  
+    .setup-distances{
+      margin:10px 0 0;
+      display:grid;
+      gap:10px;
+    }
+    .setup-distance-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .setup-distance-card{
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.035);
+      border-radius:16px;
+      padding:10px;
+    }
+    .setup-distance-card label{
+      margin-bottom:7px;
+    }
+    .setup-distance-card input{
+      width:100%;
+      min-height:44px;
+    }
+    @media(max-width:640px){
+      .setup-distance-grid{grid-template-columns:1fr}
+    }
+
+  
+    @media(max-width:640px){
+      h1{
+        font-size:30px;
+        letter-spacing:.2px;
+      }
+    }
+    @media(max-width:390px){
+      h1{
+        font-size:27px;
+      }
+    }
+
+  
+    .heavy-feed-note{
+      border-color:rgba(216,243,90,.24)!important;
+      background:rgba(216,243,90,.07)!important;
+    }
+
+  
+    .setup-heavy-feed-row{
+      margin-top:9px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:8px;
+      align-items:center;
+    }
+    .setup-heavy-feed-status{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.25;
+    }
+    .setup-heavy-feed-status strong{
+      color:var(--accent);
+      font-weight:900;
+    }
+
+  
+    .spot-mobile-selector{
+      display:none;
+      gap:8px;
+      margin:0 0 12px;
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding:8px 0;
+      background:linear-gradient(180deg, rgba(4,11,9,.96), rgba(4,11,9,.76));
+      backdrop-filter:blur(10px);
+    }
+    .spot-tab-btn{
+      flex:1;
+      min-height:46px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-family:Barlow Condensed,sans-serif;
+      font-size:18px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      cursor:pointer;
+    }
+    .spot-tab-btn.active{
+      background:linear-gradient(135deg, rgba(216,243,90,.28), rgba(94,166,232,.22));
+      border-color:rgba(216,243,90,.5);
+      color:#f4ffd0;
+      box-shadow:0 0 0 1px rgba(216,243,90,.14) inset;
+    }
+    @media(max-width:760px){
+      .spot-mobile-selector{display:flex}
+      .spot-card.mobile-hidden{display:none}
+      #spotsList{
+        grid-template-columns:1fr!important;
+      }
+    }
+
+  
+    .setup-heavy-feed-box{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+      padding:10px;
+      border-radius:14px;
+      border:1px solid rgba(216,243,90,.22);
+      background:rgba(216,243,90,.055);
+    }
+    .setup-heavy-feed-actions{
+      display:grid;
+      grid-template-columns:1fr 96px;
+      gap:8px;
+    }
+    .setup-heavy-feed-actions .btn{
+      min-height:44px;
+      width:100%;
+    }
+    .setup-heavy-feed-status{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .setup-heavy-feed-status strong{
+      color:var(--accent);
+      font-weight:900;
+    }
+    @media(max-width:640px){
+      .setup-heavy-feed-actions{
+        grid-template-columns:1fr;
+      }
+      .setup-heavy-feed-actions .btn{
+        min-height:48px;
+      }
+    }
+
+  
+    .setup-prestart-feed-box{
+      margin-top:12px;
+      display:block;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(216,243,90,.34);
+      background:rgba(216,243,90,.08);
+      box-shadow:0 0 0 1px rgba(216,243,90,.08) inset;
+    }
+    .setup-prestart-feed-title{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:6px;
+    }
+    .setup-prestart-feed-status{
+      font-size:13px;
+      line-height:1.35;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .setup-prestart-feed-status strong{
+      color:#f4ffd0;
+      font-weight:900;
+    }
+    .setup-prestart-feed-actions{
+      display:grid;
+      grid-template-columns:1fr 92px;
+      gap:8px;
+    }
+    .setup-prestart-feed-actions .btn{
+      min-height:48px;
+      width:100%;
+    }
+    @media(max-width:640px){
+      .setup-prestart-feed-actions{
+        grid-template-columns:1fr;
+      }
+      .setup-prestart-feed-box{
+        margin-top:12px;
+        padding:12px;
+      }
+    }
+
+  
+    .prestart-momire-panel{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      border:2px solid rgba(216,243,90,.42);
+      background:linear-gradient(135deg, rgba(216,243,90,.12), rgba(94,166,232,.07));
+      box-shadow:0 10px 30px rgba(0,0,0,.24), 0 0 0 1px rgba(216,243,90,.08) inset;
+    }
+    .prestart-momire-title{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:24px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:6px;
+    }
+    .prestart-momire-sub{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.35;
+      margin-bottom:12px;
+    }
+    .prestart-momire-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+    }
+    .prestart-momire-card{
+      display:grid;
+      gap:8px;
+      padding:10px;
+      border-radius:16px;
+      background:rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.1);
+    }
+    .prestart-momire-card .vad-name{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:20px;
+      font-weight:900;
+      color:var(--text);
+      text-transform:uppercase;
+    }
+    .prestart-momire-card .status{
+      min-height:32px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.25;
+    }
+    .prestart-momire-card .status strong{
+      color:#f4ffd0;
+      font-weight:900;
+    }
+    .prestart-momire-card .btn{
+      min-height:48px;
+      width:100%;
+    }
+    .prestart-momire-actions{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:7px;
+    }
+    @media(max-width:760px){
+      .prestart-momire-grid{
+        grid-template-columns:1fr;
+      }
+      .prestart-momire-title{
+        font-size:22px;
+      }
+      .prestart-momire-panel{
+        margin-top:14px;
+        padding:13px;
+      }
+    }
+
+  
+    .setup-momit-top{
+      margin:14px 0 18px;
+      padding:14px;
+      border-radius:20px;
+      border:2px solid rgba(216,243,90,.5);
+      background:linear-gradient(135deg, rgba(216,243,90,.15), rgba(94,166,232,.08));
+      box-shadow:0 12px 32px rgba(0,0,0,.26), 0 0 0 1px rgba(216,243,90,.12) inset;
+    }
+    .setup-momit-top-title{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:26px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:7px;
+    }
+    .setup-momit-top-sub{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.35;
+      margin-bottom:12px;
+    }
+    .setup-momit-top-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+    }
+    .setup-momit-top-card{
+      display:grid;
+      gap:8px;
+      padding:10px;
+      border-radius:16px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.11);
+    }
+    .setup-momit-top-card.is-hidden{
+      display:none;
+    }
+    .setup-momit-top-card .vad-title{
+      font-family:Barlow Condensed,sans-serif;
+      font-size:21px;
+      line-height:1;
+      font-weight:900;
+      text-transform:uppercase;
+      color:var(--text);
+    }
+    .setup-momit-top-card .vad-status{
+      font-size:12px;
+      line-height:1.3;
+      min-height:32px;
+      color:var(--muted);
+    }
+    .setup-momit-top-card .vad-status strong{
+      color:#f4ffd0;
+      font-weight:900;
+    }
+    .setup-momit-top-card .btn{
+      width:100%;
+      min-height:48px;
+    }
+    @media(max-width:760px){
+      .setup-momit-top{
+        margin:12px 0 16px;
+        padding:13px;
+      }
+      .setup-momit-top-title{
+        font-size:23px;
+      }
+      .setup-momit-top-grid{
+        grid-template-columns:1fr;
+      }
+      .setup-momit-top-card{
+        padding:11px;
+      }
+      .setup-momit-top-card .btn{
+        min-height:50px;
+        font-size:15px;
+      }
+    }
+
+  
+    /* V7.25 FIX: ascundere dublură sus fără a atinge HTML/JS-ul de Start */
+    #setupMomitTop{
+      display:none!important;
+    }
+
+  
+    /* V7.29 assets externe + watermark Select Baits */
+    .brand-watermark{
+      background-repeat:no-repeat;
+      background-position:center center;
+      background-size:min(72vw, 760px) auto;
+      opacity:.08;
+      filter:none;
+    }
+    @media(max-width:760px){
+      .brand-watermark{
+        background-size:82vw auto;
+        opacity:.075;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="brand-watermark" aria-hidden="true"></div>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-main">
+          <img class="brand-logo" src="logo-select-baits.png" alt="Select Baits logo" />
+          <div>
+            <h1>Feeder Control</h1>
+            <div class="brand-meta-row">
+              <div class="team-tag"><b>Team:</b> Select Baits Edition</div>
+              <div id="proMiniBadge" class="pro-mini-badge">PRO ACTIV</div>
+            </div>
+          </div>
+        </div>
+        <div class="pill" id="saveStatus">autosave</div>
+      </div>
+      <div class="stats3">
+        <div class="stat"><span>Timp rămas</span><strong id="topSession">00:00:00</strong></div>
+        <div class="stat"><span>Capturi</span><strong id="topFish">0</strong></div>
+        <div class="stat"><span>Total kg</span><strong id="topKg">0.0</strong></div>
+      </div>
+    </header>
+
+    <section id="setupScreen" class="setup">
+
+      <div class="license-box" id="licenseBox">
+        <div class="license-head">
+          <h2 class="license-title">Activare Feeder Control</h2>
+          <span id="licenseStatus" class="license-status demo">DEMO</span>
+        </div>
+
+        <div class="license-grid">
+          <div class="field">
+            <label>ID dispozitiv</label>
+            <input id="deviceIdField" readonly value="" />
+          </div>
+          <div class="field">
+            <label>Cod activare</label>
+            <input id="licenseCodeField" placeholder="ex: FC-XXXX-XXXX-XXXX" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="license-actions">
+          <button class="btn secondary" id="copyDeviceBtn" type="button">Copiază ID dispozitiv</button>
+          <button class="btn ok" id="activateLicenseBtn" type="button">Activează aplicația</button>
+          <button class="btn secondary" id="contactLicenseBtn" type="button">Contact WhatsApp pentru licență</button>
+          <button class="btn dangerSoft" id="removeLicenseBtn" type="button">Dezactivează PRO</button>
+        </div>
+
+        <div id="demoNotice" class="demo-lock">
+          <b>Mod DEMO activ:</b> maxim 30 minute, 1 vad, 1 juvelnic, fără istoric, fără export și fără monturi salvate.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="title">
+          <h2>Setup partidă</h2>
+          <span class="small">Feeder Control • TFL</span>
+        </div>
+        <div id="setupMomitTop" class="setup-momit-top">
+          <div class="setup-momit-top-title">Momit vaduri înainte de start</div>
+          <div class="setup-momit-top-sub">
+            Apeși după ce ai momit / nădit greu fiecare vad, înainte să înceapă concursul. Aplicația ține timpul de la momire.
+          </div>
+          <div class="setup-momit-top-grid">
+            <div class="setup-momit-top-card" data-setup-momit-card="0">
+              <div class="vad-title">Vad A</div>
+              <div class="vad-status" id="setupMomitStatus_0">Încă nesalvat</div>
+              <button class="btn secondary" type="button" onclick="APP.markSetupHeavyFeed(0)">Am momit Vad A</button>
+              <button class="btn ghost" type="button" onclick="APP.clearSetupHeavyFeed(0)">Șterge Vad A</button>
+            </div>
+            <div class="setup-momit-top-card" data-setup-momit-card="1">
+              <div class="vad-title">Vad B</div>
+              <div class="vad-status" id="setupMomitStatus_1">Încă nesalvat</div>
+              <button class="btn secondary" type="button" onclick="APP.markSetupHeavyFeed(1)">Am momit Vad B</button>
+              <button class="btn ghost" type="button" onclick="APP.clearSetupHeavyFeed(1)">Șterge Vad B</button>
+            </div>
+            <div class="setup-momit-top-card" data-setup-momit-card="2">
+              <div class="vad-title">Vad C</div>
+              <div class="vad-status" id="setupMomitStatus_2">Încă nesalvat</div>
+              <button class="btn secondary" type="button" onclick="APP.markSetupHeavyFeed(2)">Am momit Vad C</button>
+              <button class="btn ghost" type="button" onclick="APP.clearSetupHeavyFeed(2)">Șterge Vad C</button>
+            </div>
+            <div class="setup-momit-top-card" data-setup-momit-card="3">
+              <div class="vad-title">Vad D</div>
+              <div class="vad-status" id="setupMomitStatus_3">Încă nesalvat</div>
+              <button class="btn secondary" type="button" onclick="APP.markSetupHeavyFeed(3)">Am momit Vad D</button>
+              <button class="btn ghost" type="button" onclick="APP.clearSetupHeavyFeed(3)">Șterge Vad D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label>Nume lac / partidă</label>
+            <input id="setupName" value="TFL Feeder Control" />
+          </div>
+          <div class="field">
+            <label>Durată concurs / partidă în minute</label>
+            <input id="setupDuration" type="number" min="1" step="1" value="360" />
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Număr vaduri</label>
+              <select id="setupSpots">
+                <option value="1">1 vad</option>
+                <option value="2">2 vaduri</option>
+                <option value="3" selected>3 vaduri</option>
+                <option value="4">4 vaduri</option>
+              </select>
+            </div>
+            <div class="field setup-distances">
+              <label>Distanțe vaduri înainte de start</label>
+              <div id="setupSpotDistances" class="setup-distance-grid"></div>
+              <div id="prestartMomirePanel" class="prestart-momire-panel"></div>
+              <div class="small">Completează distanța pentru fiecare vad înainte de start. Exemplu: Vad A = 90 m, Vad B = 35 m.</div>
+            </div>
+            <div class="field">
+              <label>Număr juvelnice</label>
+              <select id="setupKeepnets">
+                <option value="1">1 juvelnic</option>
+                <option value="2">2 juvelnice</option>
+                <option value="3" selected>3 juvelnice</option>
+                <option value="4">4 juvelnice</option>
+                <option value="5">5 juvelnice</option>
+                <option value="6">6 juvelnice</option>
+                <option value="7">7 juvelnice</option>
+                <option value="8">8 juvelnice</option>
+                <option value="9">9 juvelnice</option>
+                <option value="10">10 juvelnice</option>
+                <option value="11">11 juvelnice</option>
+                <option value="12">12 juvelnice</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Limită / juvelnic</label>
+              <select id="setupLimit">
+                <option value="20">20 kg</option>
+                <option value="25" selected>25 kg</option>
+                <option value="30">30 kg</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="field" id="customLimitWrap" style="display:none">
+              <label>Limită custom kg</label>
+              <input id="setupCustomLimit" type="number" step="0.5" min="1" value="25" />
+            </div>
+            <div class="field">
+              <label>Ritm relansare / alarmă</label>
+              <select id="setupRecast">
+                <option value="3">3 minute</option>
+                <option value="4">4 minute</option>
+                <option value="5" selected>5 minute</option>
+                <option value="7">7 minute</option>
+                <option value="10">10 minute</option>
+                <option value="12">12 minute</option>
+                <option value="15">15 minute</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Distribuire juvelnic</label>
+              <select id="setupAutoNet">
+                <option value="1" selected>Auto</option>
+                <option value="0">Manual</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Alarmă sonoră</label>
+              <select id="setupAlarm">
+                <option value="adaptive" selected>Adaptivă: prag mai scurt dacă media capturilor e mai mică</option>
+                <option value="fixed">Fixă: doar timpul setat</option>
+                <option value="off">Oprită</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+              <label>Sunet alarmă</label>
+              <select id="setupAlarmSound">
+                <option value="long" selected>Lungă 5 secunde</option>
+                <option value="strong">Puternică 5 secunde</option>
+                <option value="wind">Vânt / concurs 7 secunde</option>
+              </select>
+              <div class="alarm-test-row"><button class="btn alarmTest" id="testAlarmBtn" type="button">Testează alarma</button><div class="small">Pe iPhone/Android, apasă o dată „Testează alarma” după ce deschizi aplicația ca să deblochezi sunetul.</div></div>
+            </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Tip sesiune</label>
+              <select id="setupSessionType">
+                <option value="concurs" selected>Concurs</option>
+                <option value="antrenament">Antrenament</option>
+                <option value="test">Test monturi/nadă</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Durată implicită relansare</label>
+              <select id="setupDefaultRecast">
+                <option value="3">3 min</option>
+                <option value="5" selected>5 min</option>
+                <option value="7">7 min</option>
+                <option value="10">10 min</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Observații setup</label>
+            <textarea id="setupNotes" placeholder="ex: vânt lateral, apă rece, test method 30g, pelete 2mm..."></textarea>
+          </div>
+          <button class="btn" id="startBtn">Începe partida</button>
+          <button class="btn ghost" id="restoreBtn">Continuă partida salvată</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Principiu</h2>
+        <p class="notice">În timpul partidei folosești doar butoanele mari: <b>Relansare</b>, <b>Pește prins</b>, <b>Ratat</b>, <b>Momire</b>, <b>Schimbă vadul</b>. Aplicația calculează în spate: kg pe juvelnic, timp activ pe vad, productivitate, recomandări și alarme de relansare de minimum 5 secunde.</p><p class="notice">Branding activ: <b>Select Baits Edition</b> — logo în header și watermark optimizat în fundal.</p>
+      </div>
+    </section>
+
+    <div id="sessionFinishedBanner" class="session-finished-banner">Partidă terminată — salvează în istoric sau resetează partida</div>
+
+    <main id="mainApp" class="main">
+      <section id="tabLive" class="tab-panel active">
+        <div class="desktop-grid">
+          <div>
+            <div class="live-hero">
+              <div>
+                <span class="small">Vad activ</span>
+                <p class="active-spot" id="liveSpot">Vad A</p>
+                <div class="small" id="liveMode">Alarmă activă • sistem tactic pe vaduri</div>
+              </div>
+              <div>
+                <div class="timer-main" id="liveRecast">00:00</div>
+                <div class="small" style="text-align:right">de la relansare</div>
+              </div>
+            </div>
+            <div id="tacticalNotice" class="notice">Începe cu o relansare sau marchează prima momire.</div>
+            <div id="pendingRecastBox" class="pending-recast-box hide">Captură salvată. Apasă RELANSARE când montura este din nou în apă.</div>
+            <div class="quick-actions">
+              <button class="btn" id="recastBtn">Relansare</button>
+              <button class="btn ok" id="fishBtn">Pește prins</button>
+              <button class="btn secondary" id="feedBtn">Momire</button>
+              <button class="btn blue" id="switchBtn">Schimbă vad</button>
+              <button class="btn ghost" id="noteBtn">Notiță</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel" style="margin-top:0">
+              <div class="title">
+                <h2>Juvelnic activ</h2>
+                <span class="small" id="activeNetSmall">Auto</span>
+              </div>
+              <div id="liveKeepnet"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabSpots" class="tab-panel">
+        <div class="title"><h2>Vaduri</h2><span class="small">productivitate</span></div>
+        <div id="spotsList" class="grid spots-grid"></div>
+      </section>
+
+      <section id="tabKeepnets" class="tab-panel">
+        <div class="title"><h2>Juvelnice</h2><span class="small" id="keepLimitText">limită</span></div>
+        <div id="keepnetsList" class="grid keep-grid"></div>
+      </section>
+
+      <section id="tabMounts" class="tab-panel">
+        <div class="title"><h2>Monturi</h2><span class="small">setup tehnic</span></div>
+        <div class="panel" style="margin-top:0">
+          <div class="section-title-small">Adaugă montură personalizată</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label>Nume montură</label>
+              <input id="mountName" placeholder="ex: Method 30g + wafter galben 8mm">
+            </div>
+            <div class="field">
+              <label>Method / feeder</label>
+              <input id="mountFeeder" placeholder="ex: Preston ICS 30g / Guru Hybrid 36g">
+            </div>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div class="field">
+              <label>Cârlig</label>
+              <input id="mountHook" placeholder="ex: nr. 14, QM1 / MWG / KKM-B">
+            </div>
+            <div class="field">
+              <label>Forfac</label>
+              <input id="mountLeader" placeholder="ex: 10 cm / 0.18 mm / bait band">
+            </div>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div class="field">
+              <label>Momeală</label>
+              <input id="mountBait" placeholder="ex: wafter galben 8mm, porumb flotant, dumbell">
+            </div>
+            <div class="field">
+              <label>Eficiență</label>
+              <select id="mountRating">
+                <option value="test">În test</option>
+                <option value="slab">Slabă</option>
+                <option value="ok" selected>OK</option>
+                <option value="foarte bună">Foarte bună</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:10px">
+            <label>Observații</label>
+            <textarea id="mountNotes" placeholder="ex: merge pe vadul A, trăsături rapide, rateuri multe, pești mai mari, apă rece, pelete 2mm..."></textarea>
+          </div>
+
+          <button class="btn ok" id="saveMountBtn" style="width:100%; margin-top:10px">Salvează montura</button>
+        </div>
+        <div id="mountsList" style="margin-top:12px"></div>
+      </section>
+
+      <section id="tabHistory" class="tab-panel">
+        <div class="title">
+          <h2>Istoric</h2>
+          <button class="btn mini ghost" id="exportBackupBtn">Backup JSON</button>
+        </div>
+        <div class="grid2">
+          <button class="btn dangerSoft" id="resetSessionBtn" type="button" style="width:100%; margin:0 0 10px">Reset partidă</button>
+          <button class="btn ok" id="saveHistoryBtn">Salvează partida în istoric</button>
+          <button class="btn danger" id="clearHistoryBtn">Șterge istoricul</button>
+        </div>
+        <div id="historyList" style="margin-top:12px"></div>
+      </section>
+
+      <section id="tabLog" class="tab-panel">
+        <div class="title">
+          <h2>Jurnal</h2>
+          <button class="btn mini ghost" id="exportBtn">Export CSV</button>
+        </div>
+        <div id="logList"></div>
+      </section>
+
+      <section id="tabAnalysis" class="tab-panel">
+        <div class="title">
+          <h2>Analiză</h2>
+          <button class="btn mini danger" id="resetBtn">Reset</button>
+        </div>
+        <div id="analysisBox"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="demoWatermark" class="demo-watermark">DEMO 30 MIN</div>
+
+  <nav class="tabs" id="tabs" style="display:none">
+    <button class="tab active" data-tab="Live"><b>Live</b><span>pescuit</span></button>
+    <button class="tab" data-tab="Spots"><b>Vaduri</b><span>ritm</span></button>
+    <button class="tab" data-tab="Keepnets"><b>Juvel.</b><span>kg</span></button>
+    <button class="tab" data-tab="Mounts"><b>Monturi</b><span>setup</span></button>
+    <button class="tab" data-tab="Log"><b>Jurnal</b><span>even.</span></button>
+    <button class="tab" data-tab="History"><b>Istoric</b><span>partide</span></button>
+    <button class="tab" data-tab="Analysis"><b>Analiză</b><span>final</span></button>
+  </nav>
+
+  <div class="modal-wrap" id="fishModal">
+    <div class="modal">
+      <div class="title">
+        <h2>Pește prins</h2>
+        <button class="btn mini ghost" onclick="closeModal('fishModal')">Închide</button>
+      </div>
+      <label>Greutate estimată</label>
+      <div class="weight-grid" id="weightGrid"></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field">
+          <label>Custom kg</label>
+          <input id="fishCustomKg" type="number" min="0.1" step="0.1" placeholder="ex: 1.7">
+        </div>
+        <div class="field">
+          <label>Juvelnic</label>
+          <select id="fishNetSelect"></select>
+        </div>
+      </div>
+      <div class="notice" id="fishNetHint">Auto alege juvelnicul care nu depășește limita.</div>
+      <button class="btn ok" id="saveFishBtn" style="width:100%; margin-top:10px">Salvează captura</button>
+          <button class="btn danger" id="lostFishBtn" type="button">Ratat / scăpat</button>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="noteModal">
+    <div class="modal">
+      <div class="title">
+        <h2>Notiță rapidă</h2>
+        <button class="btn mini ghost" onclick="closeModal('noteModal')">Închide</button>
+      </div>
+      <textarea id="noteText" placeholder="ex: vânt lateral, momeală galbenă, trăsături fine..."></textarea>
+      <button class="btn" id="saveNoteBtn" style="width:100%; margin-top:10px">Salvează notița</button>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="editFishModal">
+    <div class="modal">
+      <div class="title">
+        <h2>Editează captura</h2>
+        <button class="btn mini ghost" onclick="closeModal('editFishModal')">Închide</button>
+      </div>
+      <input type="hidden" id="editEventId">
+      <div class="grid2">
+        <div class="field">
+          <label>Greutate kg</label>
+          <input id="editFishKg" type="number" min="0.1" step="0.1">
+        </div>
+        <div class="field">
+          <label>Juvelnic</label>
+          <select id="editFishNet"></select>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn ok" id="saveEditFishBtn">Salvează</button>
+        <button class="btn danger" id="deleteFishBtn">Șterge</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Salvat</div>
+
+<script>
+(function(){
+  const KEY = "feederProSession.v1"; // compatibilitate cu versiunea veche
+  const STORAGE_KEYS = {
+    current:"feederControl_currentSession",
+    history:"feederControl_sessionHistory",
+    settings:"feederControl_settings",
+    mounts:"feederControl_mounts",
+    license:"feederControl_license_v7",
+    device:"feederControl_deviceId_v7"
+  };
+  const $ = id => document.getElementById(id);
+  const now = () => Date.now();
+  const fmt2 = n => String(n).padStart(2,"0");
+  const formatHMS = ms => {
+    ms = Math.max(0, ms || 0);
+    const s = Math.floor(ms/1000);
+    const h = Math.floor(s/3600);
+    const m = Math.floor((s%3600)/60);
+    const sec = s%60;
+    return `${fmt2(h)}:${fmt2(m)}:${fmt2(sec)}`;
+  };
+  const formatMS = ms => {
+    ms = Math.max(0, ms || 0);
+    const s = Math.floor(ms/1000);
+    const m = Math.floor(s/60);
+    const sec = s%60;
+    return `${fmt2(m)}:${fmt2(sec)}`;
+  };
+  const kg = n => (Number(n)||0).toFixed(1);
+  const time = ts => new Date(ts).toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});
+  const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-5);
+
+  function readJSON(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+  function writeJSON(key, value){
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  function simpleHash(str){
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for(let i=0;i<str.length;i++){
+      const ch = str.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 16777619);
+      h2 ^= ch + (h1 >>> 0);
+      h2 = Math.imul(h2, 2246822507);
+    }
+    const a = (h1 >>> 0).toString(36).toUpperCase().padStart(7,"0").slice(-7);
+    const b = (h2 >>> 0).toString(36).toUpperCase().padStart(7,"0").slice(-7);
+    const c = ((h1 ^ h2) >>> 0).toString(36).toUpperCase().padStart(7,"0").slice(-7);
+    return `FC-${a.slice(0,4)}-${b.slice(0,4)}-${c.slice(0,4)}`;
+  }
+
+  function getDeviceId(){
+    let id = localStorage.getItem(STORAGE_KEYS.device);
+    if(!id){
+      const raw = `${Date.now()}-${Math.random()}-${navigator.userAgent}-${screen.width}x${screen.height}`;
+      id = `DEV-${simpleHash(raw).replace("FC-","").replaceAll("-","").slice(0,10)}`;
+      localStorage.setItem(STORAGE_KEYS.device, id);
+    }
+    return id;
+  }
+
+  function expectedLicenseCode(deviceId){
+    const secret = "FC_TFL_PRO_79FA7F2F0ED92344D594AA31F44859A4DF936F1641742935_V7_PRIVATE";
+    return simpleHash(`${secret}|${deviceId}|PRO`);
+  }
+
+  function getLicense(){
+    return readJSON(STORAGE_KEYS.license, {active:false, code:"", activatedAt:null});
+  }
+
+  function setLicense(lic){
+    writeJSON(STORAGE_KEYS.license, lic);
+  }
+
+  function isPro(){
+    const lic = getLicense();
+    return !!(lic && lic.active && lic.deviceId === getDeviceId() && lic.code === expectedLicenseCode(getDeviceId()));
+  }
+
+  function updateLicenseUI(){
+    const device = getDeviceId();
+    const pro = isPro();
+    const deviceField = $("deviceIdField");
+    const status = $("licenseStatus");
+    const notice = $("demoNotice");
+    const removeBtn = $("removeLicenseBtn");
+
+    if(deviceField) deviceField.value = device;
+    if(status){
+      status.textContent = pro ? "PRO ACTIV" : "DEMO";
+      status.classList.toggle("pro", pro);
+      status.classList.toggle("demo", !pro);
+    }
+    const licenseBox = $("licenseBox");
+    if(licenseBox) licenseBox.classList.toggle("hidden-after-pro", pro);
+
+    const proMiniBadge = $("proMiniBadge");
+    if(proMiniBadge) proMiniBadge.classList.toggle("show", pro);
+
+    if(notice) notice.style.display = pro ? "none" : "block";
+    if(removeBtn) removeBtn.style.display = "none";
+
+    const demoWatermark = $("demoWatermark");
+    if(demoWatermark) demoWatermark.classList.toggle("show", !pro);
+
+    applyDemoUIRules();
+  }
+
+  function normalizeLicenseCode(code){
+    return String(code || "").trim().toUpperCase().replace(/\s+/g,"");
+  }
+
+  function activateLicense(){
+    const entered = normalizeLicenseCode($("licenseCodeField").value);
+    const expected = expectedLicenseCode(getDeviceId());
+    if(entered === expected){
+      setLicense({active:true, deviceId:getDeviceId(), code:expected, activatedAt:now()});
+      $("licenseCodeField").value = "";
+      updateLicenseUI();
+      toast("Licență PRO activată");
+      return;
+    }
+    toast("Cod invalid pentru acest dispozitiv");
+  }
+
+  function removeLicense(){
+    const ok = confirm("Dezactivezi licența PRO de pe acest dispozitiv?");
+    if(!ok) return;
+    localStorage.removeItem(STORAGE_KEYS.license);
+    updateLicenseUI();
+    toast("Licența a fost dezactivată");
+  }
+
+  function copyDeviceId(){
+    const id = getDeviceId();
+    navigator.clipboard?.writeText(id);
+    toast("ID dispozitiv copiat");
+  }
+
+  function contactForLicense(){
+    const msg = encodeURIComponent(`Salut, vreau să activez Feeder Control PRO.\n\nID dispozitiv: ${getDeviceId()}\n\nTe rog să îmi trimiți detaliile pentru plată și codul de activare.`);
+    window.open(`https://wa.me/40784972134?text=${msg}`,"_blank");
+  }
+
+  function applyDemoUIRules(){
+    const pro = isPro();
+    const duration = $("setupDuration");
+    const spots = $("setupSpots");
+    const keepnets = $("setupKeepnets");
+
+    if(duration && !pro && Number(duration.value) > 30) duration.value = 30;
+    if(spots && !pro) spots.value = "1";
+    if(keepnets && !pro) keepnets.value = "1";
+
+    [spots, keepnets].forEach(el=>{
+      if(el) el.disabled = !pro;
+    });
+    if(duration) duration.max = pro ? "" : "30";
+
+    document.querySelectorAll(".pro-only").forEach(el=>el.classList.toggle("locked", !pro));
+  }
+
+  function guardPro(featureName){
+    if(isPro()) return true;
+    toast(`${featureName} este disponibil doar în PRO`);
+    return false;
+  }
+
+  function getMounts(){ return readJSON(STORAGE_KEYS.mounts, []); }
+  function setMounts(items){ writeJSON(STORAGE_KEYS.mounts, items); }
+  function getHistory(){ return readJSON(STORAGE_KEYS.history, []); }
+  function setHistory(items){ writeJSON(STORAGE_KEYS.history, items); }
+
+  let audioCtx = null;
+  let audioUnlocked = false;
+
+  function unlockAudio(){
+    try{
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      audioUnlocked = true;
+    }catch(e){
+      audioUnlocked = false;
+    }
+  }
+
+  function beep(freq=880, duration=180, delay=0, volume=.22){
+    if(!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration/1000);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + duration/1000 + 0.03);
+  }
+
+
+  function testAlarm(){
+    unlockAudio();
+    const fakeState = state;
+    if(!state){
+      state = {alarmSound: $("setupAlarmSound")?.value || "long"};
+      playAlarm();
+      state = fakeState;
+    }else{
+      const old = state.alarmSound;
+      state.alarmSound = $("setupAlarmSound")?.value || state.alarmSound || "long";
+      playAlarm();
+      state.alarmSound = old;
+    }
+    toast("Test alarmă pornit");
+  }
+
+  function playAlarm(){
+    unlockAudio();
+    if(!audioCtx) return;
+
+    const mode = state?.alarmSound || "long";
+    const durationSec = mode === "wind" ? 7 : 5;
+    const step = mode === "wind" ? 0.42 : 0.5;
+    const totalBeeps = Math.floor(durationSec / step);
+
+    for(let i=0;i<totalBeeps;i++){
+      const delay = i * step;
+      if(mode === "strong"){
+        beep(i % 2 === 0 ? 780 : 1120, 260, delay, .30);
+      }else if(mode === "wind"){
+        beep(i % 2 === 0 ? 720 : 1250, 300, delay, .34);
+      }else{
+        beep(i % 2 === 0 ? 880 : 1040, 240, delay, .26);
+      }
+    }
+
+    if(navigator.vibrate){
+      if(mode === "wind"){
+        navigator.vibrate([300,120,300,120,300,120,300,120,300,120,300]);
+      }else if(mode === "strong"){
+        navigator.vibrate([250,100,250,100,250,100,250]);
+      }else{
+        navigator.vibrate([200,120,200,120,200]);
+      }
+    }
+  }
+
+  let selectedWeight = 1;
+  let state = null;
+  let setupHeavyFeedTimes = [];
+  let selectedSpotView = 0;
+  let ticker = null;
+
+
+
+
+
+
+
+
+
+
+  function getSetupHeavyFeedTimes(){
+    const count = Number($("setupSpots")?.value || 1);
+    return Array.from({length:count}, (_,i)=> setupHeavyFeedTimes[i] || null);
+  }
+
+  function renderSetupMomitTop(){
+    const select = $("setupSpots");
+    const count = Number(select?.value || 1);
+    setupHeavyFeedTimes = setupHeavyFeedTimes.slice(0, count);
+
+    document.querySelectorAll("[data-setup-momit-card]").forEach(card=>{
+      const idx = Number(card.dataset.setupMomitCard);
+      card.classList.toggle("is-hidden", idx >= count);
+      const status = $(`setupMomitStatus_${idx}`);
+      if(status){
+        const saved = setupHeavyFeedTimes[idx];
+        status.innerHTML = saved ? `<strong>Momit salvat</strong><br>${timeHM(saved)} • au trecut ${Math.floor((now()-saved)/60000)} min` : "Încă nesalvat înainte de start";
+      }
+    });
+
+    const oldPanel = $("prestartMomirePanel");
+    if(oldPanel){
+      oldPanel.innerHTML = "";
+      oldPanel.style.display = "none";
+    }
+  }
+
+  function markSetupHeavyFeed(i){
+    setupHeavyFeedTimes[i] = now();
+    renderSetupMomitTop();
+    toast(`Momire/nădire grea salvată înainte de start pe Vad ${String.fromCharCode(65+i)}`);
+  }
+
+  function clearSetupHeavyFeed(i){
+    setupHeavyFeedTimes[i] = null;
+    renderSetupMomitTop();
+    toast(`Momirea/nădirea grea pentru Vad ${String.fromCharCode(65+i)} a fost ștearsă.`);
+  }
+
+
+  function getSetupSpotDistances(){
+    const count = Number($("setupSpots")?.value || 1);
+    const arr = [];
+    for(let i=0;i<count;i++){
+      const el = $(`setupDistance_${i}`);
+      const raw = String(el?.value || "").replace(",", ".").replace(/[^\d.]/g, "");
+      const val = parseFloat(raw);
+      arr.push(val && val > 0 ? Number(val.toFixed(1)) : null);
+    }
+    return arr;
+  }
+
+  function renderSetupSpotDistances(){
+    const holder = $("setupSpotDistances");
+    const select = $("setupSpots");
+    if(!holder || !select) return;
+
+    const oldValues = [];
+    holder.querySelectorAll("input[id^='setupDistance_']").forEach((input, idx)=>{
+      const raw = String(input.value || "").replace(",", ".").replace(/[^\d.]/g, "");
+      const val = parseFloat(raw);
+      oldValues[idx] = val && val > 0 ? Number(val.toFixed(1)) : null;
+    });
+
+    const count = Number(select.value || 1);
+    setupHeavyFeedTimes = setupHeavyFeedTimes.slice(0, count);
+
+    holder.innerHTML = Array.from({length:count}, (_,i)=>{
+      const vadName = `Vad ${String.fromCharCode(65+i)}`;
+      const saved = setupHeavyFeedTimes[i];
+      const savedTxt = saved ? `<strong>Salvat la ${timeHM(saved)}</strong>` : `nesalvat`;
+      return `
+        <div class="setup-distance-card">
+          <label>${vadName} — distanță metri</label>
+          <input id="setupDistance_${i}" inputmode="decimal" placeholder="ex: ${i===0 ? "90" : "35"}" value="${oldValues[i] || ""}">
+
+          <div class="setup-prestart-feed-box">
+            <div class="setup-prestart-feed-title">Momit vad / Nădire grea</div>
+            <div class="setup-prestart-feed-status">
+              ${vadName}: ${savedTxt}<br>
+              <span>Se apasă înainte de începerea concursului, după ce ai momit vadul.</span>
+            </div>
+            <div class="setup-prestart-feed-actions">
+              <button class="btn secondary" type="button" onclick="APP.markSetupHeavyFeed(${i})">Am momit vadul</button>
+              <button class="btn ghost" type="button" onclick="APP.clearSetupHeavyFeed(${i})">Șterge</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    renderSetupMomitTop();
+  }
+
+  function defaultState(cfg){
+    const t = now();
+    const spots = Array.from({length:cfg.spots}, (_,i)=>({
+      id:i, name:`Vad ${String.fromCharCode(65+i)}`,
+      activeMs:0, activatedAt:i===0?t:null, lastRecastAt:null, lastFeedAt:null, lastFishAt:null, lastHeavyFeedAt:Array.isArray(cfg.heavyFeedTimes) ? (cfg.heavyFeedTimes[i] || null) : null, distanceM:Array.isArray(cfg.spotDistances) ? (cfg.spotDistances[i] || null) : null
+    }));
+    return {
+      name:cfg.name,
+      sessionType:cfg.sessionType || "concurs",
+      setupNotes:cfg.setupNotes || "",
+      defaultRecastMin:cfg.defaultRecastMin || cfg.recastMin || 5,
+      startedAt:t,
+      durationMin:cfg.durationMin,
+      endAt:t + cfg.durationMin * 60000,
+      timeExpiredAlert:false,
+      alert30:false,
+      alert10:false,
+      pendingRecast:false,
+      pendingRecastSince:null,
+      pendingRecastReason:null,
+      fishHookedAt:null,
+      fishHookedRecastElapsed:null,
+      prepTimes:[],
+      missPrepTimes:[],
+      alarmMode:cfg.alarmMode,
+      alarmSound:cfg.alarmSound || "long",
+      lastAlarmKey:null,
+      alarmHistory:[],
+      lastTick:t,
+      activeSpot:0,
+      recastMin:cfg.recastMin,
+      autoNet:cfg.autoNet,
+      netLimit:cfg.netLimit,
+      spots,
+      keepnets:Array.from({length:cfg.keepnets},(_,i)=>({id:i,name:`Juvelnic ${i+1}`})),
+      events:[{id:uid(), type:"start", ts:t, label:`Start partidă — ${cfg.name}`}]
+    };
+  }
+
+  function save(visual=false){
+    try{
+      if(state){
+        localStorage.setItem(KEY, JSON.stringify(state));
+        writeJSON(STORAGE_KEYS.current, state);
+      }
+      if(visual){
+        $("saveStatus").textContent = "salvat";
+        $("saveStatus").style.borderColor = "rgba(216,243,90,.35)";
+        setTimeout(()=>{
+          $("saveStatus").textContent="autosave";
+          $("saveStatus").style.borderColor = "";
+        },900);
+      }
+    }catch(e){
+      toast("Nu am putut salva local. Spațiul browserului poate fi blocat.");
+    }
+  }
+
+  function load(){
+    try{
+      const current = localStorage.getItem(STORAGE_KEYS.current);
+      if(current) return JSON.parse(current);
+      const raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+
+  function toast(msg){
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(()=>el.classList.remove("show"),2100);
+  }
+
+  window.closeModal = function(id){ $(id).classList.remove("active"); };
+
+  function openModal(id){ $(id).classList.add("active"); }
+  function closeModal(id){ $(id).classList.remove("active"); }
+
+  function addEvent(type, label, extra={}){
+    state.events.unshift({id:uid(), type, ts:now(), spotId:state.activeSpot, label, ...extra});
+    save(true);
+    render();
+  }
+
+  function startTicker(){
+    if(ticker) clearInterval(ticker);
+    ticker = setInterval(()=>{
+      if(!state) return;
+      const t = now();
+      const active = state.spots[state.activeSpot];
+      if(active && active.activatedAt){
+        active.activeMs += t - state.lastTick;
+      }
+      state.lastTick = t;
+      updateTop();
+      updateLiveOnly();
+      checkRecastAlarm();
+      save(false);
+    },1000);
+  }
+
+  function setScreen(active){
+    $("setupScreen").classList.toggle("hidden", active);
+    $("mainApp").classList.toggle("active", active);
+    $("tabs").style.display = active ? "grid" : "none";
+    if(active) startTicker();
+  }
+
+  function currentSpot(){ return state.spots[state.activeSpot]; }
+
+  function fishEvents(){
+    return state.events.filter(e=>e.type==="fish");
+  }
+
+  function eventsForSpot(id,type=null){
+    return state.events.filter(e=>e.spotId===id && (!type || e.type===type));
+  }
+
+  function netWeight(id){
+    return fishEvents().filter(e=>e.netId===id).reduce((s,e)=>s+(Number(e.weight)||0),0);
+  }
+
+
+  function weighEvents(){
+    if(!state) return [];
+    if(!Array.isArray(state.weighings)) state.weighings = [];
+    return state.weighings;
+  }
+
+  function weighedTotal(netId=null){
+    return weighEvents()
+      .filter(w=>!netId || w.netId === netId)
+      .reduce((s,w)=>s + (Number(w.estimatedOffset ?? w.weight)||0), 0);
+  }
+
+  function netCurrentWeight(id){
+    const raw = netWeight(id);
+    const weighed = weighedTotal(id);
+    return Math.max(0, raw - weighed);
+  }
+
+  function totalOfficialWeighed(){
+    return weighEvents().reduce((s,w)=>s + (Number(w.realWeight ?? w.weight)||0), 0);
+  }
+
+  function totalCurrentInKeepnets(){
+    if(!state || !state.keepnets) return 0;
+    return state.keepnets.reduce((s,n)=>s + netCurrentWeight(n.id), 0);
+  }
+
+  function totalRealKg(){
+    return totalOfficialWeighed() + totalCurrentInKeepnets();
+  }
+
+  function weighKeepnet(netId){
+    if(!state) return;
+    const net = state.keepnets.find(n=>n.id===netId);
+    if(!net) return;
+
+    const estimated = netCurrentWeight(netId);
+    if(estimated <= 0.001){
+      toast("Juvelnicul este deja la 0 kg.");
+      return;
+    }
+
+    const label = net.name || `Juvelnic ${netId+1}`;
+    const input = prompt(
+      `Greutatea estimată pentru ${label} este ${kg(estimated)} kg.\n\nIntrodu greutatea REALĂ de pe cântar:`,
+      kg(estimated)
+    );
+
+    if(input === null) return;
+
+    const normalized = String(input).replace(",", ".").replace(/[^\d.]/g, "");
+    const realWeight = parseFloat(normalized);
+
+    if(!realWeight || realWeight <= 0){
+      toast("Greutate reală invalidă.");
+      return;
+    }
+
+    if(!confirm(`Confirmi cântărirea pentru ${label}?\n\nEstimat în aplicație: ${kg(estimated)} kg\nGreutate reală: ${kg(realWeight)} kg\n\nDupă confirmare, ${label} revine la 0 kg.`)){
+      return;
+    }
+
+    if(!Array.isArray(state.weighings)) state.weighings = [];
+
+    const entry = {
+      id:uid(),
+      type:"weigh",
+      netId,
+      netName:label,
+      estimatedOffset:Number(estimated.toFixed(3)),
+      realWeight:Number(realWeight.toFixed(3)),
+      weight:Number(realWeight.toFixed(3)),
+      at:now()
+    };
+
+    state.weighings.push(entry);
+
+    if(!Array.isArray(state.events)) state.events = [];
+    state.events.push({
+      id:uid(),
+      type:"weigh",
+      netId,
+      spotId:state.activeSpot,
+      estimatedWeight:Number(estimated.toFixed(3)),
+      realWeight:Number(realWeight.toFixed(3)),
+      weight:Number(realWeight.toFixed(3)),
+      note:`${label} cântărit real: ${kg(realWeight)} kg. Estimat: ${kg(estimated)} kg. Juvelnic resetat la 0 kg.`,
+      at:now()
+    });
+
+    save(true);
+    render();
+    toast(`${label} cântărit: ${kg(realWeight)} kg. Resetat la 0 kg.`);
+  }
+
+  function renderWeighSummary(){
+    const container = $("keepnetList");
+    if(!container || !state) return;
+    let summary = $("weighSummaryBox");
+    if(!summary){
+      summary = document.createElement("div");
+      summary.id = "weighSummaryBox";
+      summary.className = "weigh-summary";
+      container.prepend(summary);
+    }
+    summary.innerHTML = `
+      <b>Cântărit real/oficial:</b> ${kg(totalOfficialWeighed())} kg<br>
+      <b>În juvelnice acum:</b> ${kg(totalCurrentInKeepnets())} kg<br>
+      <b>Total partidă:</b> ${kg(totalRealKg())} kg
+    `;
+  }
+
+  function enrichKeepnetWeighButtons(){
+    if(!state || !state.keepnets) return;
+    const container = $("keepnetList");
+    if(!container) return;
+
+    state.keepnets.forEach(n=>{
+      const id = n.id;
+      const existing = container.querySelector(`[data-weigh-net="${id}"]`);
+      if(existing) return;
+
+      let card = container.querySelector(`[data-net-id="${id}"]`) || container.querySelector(`[data-net="${id}"]`);
+      if(!card){
+        const cards = Array.from(container.children);
+        card = cards.find(c => c.id !== "weighSummaryBox" && c.textContent && c.textContent.includes(n.name || String(id)));
+      }
+      if(!card) return;
+
+      const btn = document.createElement("button");
+      btn.className = "btn mini weighBtn";
+      btn.type = "button";
+      btn.dataset.weighNet = id;
+      btn.textContent = "Cântărește";
+      btn.addEventListener("click", ()=>weighKeepnet(id));
+      card.appendChild(btn);
+    });
+  }
+
+  function enrichAnalysisWeighing(){
+    const box = $("analysisBox");
+    if(!box || !state) return;
+    let div = $("analysisWeighBox");
+    if(!div){
+      div = document.createElement("div");
+      div.id = "analysisWeighBox";
+      div.className = "weigh-summary";
+      box.prepend(div);
+    }
+    div.innerHTML = `
+      <b>Greutate reală/oficială:</b> ${kg(totalOfficialWeighed())} kg<br>
+      <b>Greutate curentă în juvelnice:</b> ${kg(totalCurrentInKeepnets())} kg<br>
+      <b>Cântăriri efectuate:</b> ${weighEvents().length}
+    `;
+  }
+
+
+  function spotWeight(id){
+    return fishEvents().filter(e=>e.spotId===id).reduce((s,e)=>s+(Number(e.weight)||0),0);
+  }
+
+  function spotFishChrono(id){
+    return fishEvents().filter(e=>e.spotId===id).sort((a,b)=>a.ts-b.ts);
+  }
+
+  function averageFishIntervalMs(id){
+    const arr = spotFishChrono(id);
+    if(arr.length < 2) return null;
+    let total = 0;
+    for(let i=1;i<arr.length;i++) total += arr[i].ts - arr[i-1].ts;
+    return total / (arr.length - 1);
+  }
+
+  function lastFishIntervalMs(id){
+    const arr = spotFishChrono(id);
+    if(arr.length < 2) return null;
+    return arr[arr.length-1].ts - arr[arr.length-2].ts;
+  }
+
+  function recastsSinceLastFish(id){
+    const arr = spotFishChrono(id);
+    const lastFishTs = arr.length ? arr[arr.length-1].ts : 0;
+    return state.events.filter(e=>e.type==="recast" && e.spotId===id && e.ts > lastFishTs).length;
+  }
+
+  function averageRecastToFishMs(id){
+    const fish = spotFishChrono(id);
+    const recasts = state.events.filter(e=>e.type==="recast" && e.spotId===id).sort((a,b)=>a.ts-b.ts);
+    const intervals = [];
+    fish.forEach(f=>{
+      const before = recasts.filter(r=>r.ts <= f.ts).pop();
+      if(before) intervals.push(f.ts - before.ts);
+    });
+    if(!intervals.length) return null;
+    return intervals.reduce((a,b)=>a+b,0) / intervals.length;
+  }
+
+  function alarmThresholdMs(spotId){
+    if(!state || state.alarmMode === "off") return null;
+    const fixed = (state.recastMin || 5) * 60000;
+    if(state.alarmMode === "adaptive"){
+      const avg = averageFishIntervalMs(spotId);
+      if(avg && avg < fixed) return Math.max(60000, avg);
+    }
+    return fixed;
+  }
+
+  function alarmThresholdLabel(spotId){
+    const fixed = (state.recastMin || 5) * 60000;
+    const threshold = alarmThresholdMs(spotId);
+    if(!threshold) return "alarmă oprită";
+    if(state.alarmMode === "adaptive" && threshold < fixed){
+      return `adaptiv ${shortDuration(threshold)}`;
+    }
+    return `fix ${shortDuration(threshold)}`;
+  }
+
+  function checkRecastAlarm(){
+    if(!state || state.alarmMode === "off" || state.pendingRecast) return;
+    const s = currentSpot();
+    if(!s || !s.lastRecastAt) return;
+    const threshold = alarmThresholdMs(s.id);
+    if(!threshold) return;
+    const age = now() - s.lastRecastAt;
+    if(age < threshold) return;
+    const key = `${s.id}-${s.lastRecastAt}-${Math.round(threshold)}`;
+    if(state.lastAlarmKey === key) return;
+    state.lastAlarmKey = key;
+    if(!Array.isArray(state.alarmHistory)) state.alarmHistory = [];
+    state.alarmHistory.unshift({ts:now(), spotId:s.id, threshold, age});
+    playAlarm();
+    toast(`Alarmă relansare: ${s.name} a depășit ${shortDuration(threshold)}. Sună 5+ secunde.`);
+    save(true);
+  }
+
+  function shortDuration(ms){
+    if(ms == null) return "—";
+    const m = Math.floor(ms/60000);
+    const s = Math.floor((ms%60000)/1000);
+    if(m >= 60){
+      const h = Math.floor(m/60);
+      const rm = m%60;
+      return `${h}h ${rm}m`;
+    }
+    return `${m}m ${fmt2(s)}s`;
+  }
+
+  function averagePrepTime(){
+    if(!state || !Array.isArray(state.prepTimes) || !state.prepTimes.length) return null;
+    return state.prepTimes.reduce((a,b)=>a+b,0) / state.prepTimes.length;
+  }
+
+  function lastPrepTime(){
+    if(!state || !Array.isArray(state.prepTimes) || !state.prepTimes.length) return null;
+    return state.prepTimes[state.prepTimes.length-1];
+  }
+
+  function averageMissPrepTime(){
+    if(!state || !Array.isArray(state.missPrepTimes) || !state.missPrepTimes.length) return null;
+    return state.missPrepTimes.reduce((a,b)=>a+b,0) / state.missPrepTimes.length;
+  }
+
+  function lastMissPrepTime(){
+    if(!state || !Array.isArray(state.missPrepTimes) || !state.missPrepTimes.length) return null;
+    return state.missPrepTimes[state.missPrepTimes.length-1];
+  }
+
+  function spotTacticalText(s){
+    const fish = eventsForSpot(s.id,"fish").length;
+    const emptyRecasts = recastsSinceLastFish(s.id);
+    const avgInterval = averageFishIntervalMs(s.id);
+    const sinceFish = s.lastFishAt ? now() - s.lastFishAt : null;
+    if(fish === 0 && emptyRecasts >= 3) return `Ai ${emptyRecasts} relansări fără captură pe acest vad. Posibil vad rece, montură nepotrivită sau pești retrași.`;
+    if(fish > 0 && emptyRecasts >= 3) return `După ultima captură ai ${emptyRecasts} relansări fără rezultat. Verifică nada, momeala sau testează alt vad.`;
+    if(avgInterval && sinceFish && sinceFish > avgInterval * 1.6) return `Ritmul a scăzut: media între capturi este ${shortDuration(avgInterval)}, iar acum au trecut ${shortDuration(sinceFish)}.`;
+    if(fish >= 2) return `Vad cu ritm măsurabil. Urmărește dacă intervalul dintre capturi crește după relansări.`;
+    return `Încă nu sunt suficiente capturi pentru analiză clară de ritm.`;
+  }
+
+  function totalKg(){
+    return fishEvents().reduce((s,e)=>s+(Number(e.weight)||0),0);
+  }
+
+  function chooseNet(weight){
+    if(!state.autoNet) return 0;
+    const nets = state.keepnets.map(n=>({id:n.id, w:netWeight(n.id)}));
+    let best = nets.find(n => n.w + weight <= state.netLimit);
+    if(best) return best.id;
+    return nets.sort((a,b)=>a.w-b.w)[0]?.id ?? 0;
+  }
+
+  function netStatus(w){
+    const p = state.netLimit ? w/state.netLimit : 0;
+    if(p >= 1) return ["danger","Limită depășită"];
+    if(p >= .9) return ["danger","Aproape plin"];
+    if(p >= .8) return ["warn","Atenție"];
+    return ["ok","OK"];
+  }
+
+  function updateTop(){
+    if(!state){
+      $("topSession").textContent = "00:00:00";
+      $("topFish").textContent = "0";
+      $("topKg").textContent = "0.0";
+      return;
+    }
+    if(!state.endAt && state.durationMin){
+      state.endAt = state.startedAt + state.durationMin * 60000;
+    }
+    const remaining = Math.max(0, (state.endAt || state.startedAt) - now());
+    $("topSession").textContent = formatHMS(remaining);
+    $("topFish").textContent = String(fishEvents().length);
+    $("topKg").textContent = kg(totalRealKg());
+
+    const minutesLeft = Math.ceil(remaining / 60000);
+    if(remaining <= 0 && !state.timeExpiredAlert){
+      markSessionFinished();
+      return;
+    }else if(minutesLeft <= 10 && remaining > 0 && !state.alert10){
+      state.alert10 = true;
+      toast("Mai sunt aproximativ 10 minute.");
+      save(true);
+    }else if(minutesLeft <= 30 && remaining > 10*60000 && !state.alert30){
+      state.alert30 = true;
+      toast("Mai sunt aproximativ 30 de minute.");
+      save(true);
+    }
+  }
+
+  function tacticalMessage(){
+    const s = currentSpot();
+    if(state.pendingRecast){
+      if(state.pendingRecastReason === "miss"){
+        return {cls:"warn", text:`Ratare salvată. Apasă Relansare după ce verifici montura și lansezi din nou, ca statisticile să rămână corecte.`};
+      }
+      return {cls:"warn", text:`Captură salvată. Relansează când montura este din nou în apă ca statisticile să rămână corecte.`};
+    }
+    const recasts = eventsForSpot(s.id,"recast");
+    const fish = eventsForSpot(s.id,"fish");
+    const miss = eventsForSpot(s.id,"miss");
+    const recastAge = s.lastRecastAt ? now() - s.lastRecastAt : null;
+    const feedCandidates = state.spots
+      .filter(x=>x.id!==s.id && x.lastFeedAt)
+      .map(x=>({spot:x, age:now()-x.lastFeedAt}))
+      .sort((a,b)=>b.age-a.age);
+
+    const activeNetOver = state.keepnets
+      .map(n=>({n,w:netWeight(n.id)}))
+      .filter(x=>x.w/state.netLimit>=.8)
+      .sort((a,b)=>b.w-a.w)[0];
+
+    if(activeNetOver){
+      const [cls,label] = netStatus(activeNetOver.w);
+      return {cls, text:`${activeNetOver.n.name}: ${kg(activeNetOver.w)} / ${kg(state.netLimit)} kg — ${label}. Distribuie următoarele capturi cu grijă.`};
+    }
+    if(recastAge && recastAge > state.recastMin*60000){
+      return {cls:"warn", text:`Ai depășit ritmul setat de relansare pe ${s.name}. Relansează sau schimbă tactica dacă vadul nu răspunde.`};
+    }
+    const emptyRecasts = recastsSinceLastFish(s.id);
+    if(emptyRecasts >= 3){
+      return {cls:"warn", text:`Ai ${emptyRecasts} relansări fără captură după ultimul pește pe ${s.name}. Posibil s-a schimbat ceva: nadă spălată, pești retrași, momeală nepotrivită sau vad epuizat.`};
+    }
+    if(recasts.length >= 4 && fish.length === 0){
+      return {cls:"warn", text:`Ai mai multe relansări fără captură pe ${s.name}. Testează alt vad sau schimbă momeala.`};
+    }
+    if(miss.length >= 3 && miss.length > fish.length){
+      return {cls:"warn", text:`Ai multe ratări pe ${s.name}. Verifică acul, firul de păr, mărimea momelii sau tensiunea pe fir.`};
+    }
+    if(feedCandidates[0] && feedCandidates[0].age > 25*60000){
+      return {cls:"", text:`${feedCandidates[0].spot.name} a fost momit acum ${Math.floor(feedCandidates[0].age/60000)} min. Merită testat dacă vadul activ încetinește.`};
+    }
+    if(s.lastFishAt){
+      const age = Math.floor((now()-s.lastFishAt)/60000);
+      return {cls:"", text:`Ultima captură pe ${s.name}: acum ${age} min. Păstrează ritmul dacă trăsăturile continuă.`};
+    }
+    return {cls:"", text:`Lucrezi pe ${s.name}. Celelalte vaduri nu acumulează timp activ, dar momirile lor sunt monitorizate.`};
+  }
+
+  function updateLiveOnly(){
+    if(!state) return;
+    const s = currentSpot();
+    $("liveSpot").textContent = s.name;
+    $("liveMode").textContent = `Alarmă ${alarmThresholdLabel(s.id)} • sistem tactic pe vaduri`;
+    if(state.fishHookedAt){
+      $("liveRecast").textContent = state.fishHookedRecastElapsed ? formatMS(state.fishHookedRecastElapsed) : "Dril";
+    }else{
+      $("liveRecast").textContent = state.pendingRecast ? "Așteaptă" : (s.lastRecastAt ? formatMS(now()-s.lastRecastAt) : "--:--");
+    }
+    $("recastBtn").classList.toggle("pulse", state.pendingRecast && (state.pendingRecastReason === "fish" || state.pendingRecastReason === "miss"));
+    $("pendingRecastBox").classList.toggle("hide", !state.pendingRecast);
+    const recastSub = document.querySelector("#liveRecast + .small");
+    if(recastSub){
+      recastSub.textContent = state.fishHookedAt ? "timp până la trăsătură" : "de la relansare";
+    }
+    if(state.pendingRecast && state.pendingRecastSince){
+      const reasonText = state.pendingRecastReason === "miss"
+        ? "Ratare salvată. Verifică montura și apasă RELANSARE când este din nou în apă."
+        : "Captură salvată. Apasă RELANSARE când montura este din nou în apă.";
+      $("pendingRecastBox").textContent = `${reasonText} Timp pregătire: ${formatMS(now()-state.pendingRecastSince)}`;
+    }
+    const msg = tacticalMessage();
+    const n = $("tacticalNotice");
+    n.className = "notice" + (msg.cls ? " " + msg.cls : "");
+    n.textContent = msg.text;
+    renderLiveKeepnet();
+  }
+
+  function render(){
+    if(!state) return;
+    const finishedBanner = $("sessionFinishedBanner");
+    if(finishedBanner) finishedBanner.classList.toggle("show", !!state.finished);
+    updateTop();
+    updateLiveOnly();
+    renderSpots();
+    renderKeepnets();
+    enrichKeepnetWeighButtons();
+    renderWeighSummary();
+    renderMounts();
+    renderLog();
+    renderHistory();
+    renderAnalysis();
+    enrichAnalysisWeighing();
+    fillNetSelects();
+    $("keepLimitText").textContent = `${kg(state.netLimit)} kg / juvelnic`;
+  }
+
+  function renderLiveKeepnet(){
+    const holder = $("liveKeepnet");
+    if(!state) return;
+    const weight = Number(selectedWeight || 1);
+    const activeId = chooseNet(weight);
+    const n = state.keepnets.find(x=>x.id===activeId) || state.keepnets[0];
+    if(!n){ holder.innerHTML = ""; return; }
+    const w = netCurrentWeight(n.id);
+    const [cls,label] = netStatus(w);
+    const pct = Math.min(100, (w/state.netLimit)*100);
+    holder.innerHTML = `
+      <div class="keep-card">
+        <div class="keep-head">
+          <div class="name-row"><div class="badge">J${n.id+1}</div><div><h3>${n.name}</h3><div class="small">recomandat automat</div></div></div>
+          <span class="status-tag ${cls}">${label}</span>
+        </div>
+        <div class="bar ${cls}"><i style="width:${pct}%"></i></div>
+        <div class="kg-line"><span>${kg(w)} kg</span><b>${kg(state.netLimit)} kg</b></div>
+        <button class="btn mini weighBtn" type="button" onclick="APP.weighKeepnet(${n.id})">Cântărește</button>
+      </div>`;
+    $("activeNetSmall").textContent = state.autoNet ? "Auto" : "Manual";
+  }
+
+
+  function saveSpotDistance(id){
+    if(!state || !state.spots || !state.spots[id]) return;
+    const input = $(`spotDistance_${id}`);
+    if(!input) return;
+
+    const raw = String(input.value || "").replace(",", ".").replace(/[^\d.]/g, "");
+    const val = parseFloat(raw);
+
+    if(!val || val <= 0){
+      state.spots[id].distanceM = null;
+      toast(`Distanța pentru ${state.spots[id].name} a fost ștearsă.`);
+    }else{
+      state.spots[id].distanceM = Number(val.toFixed(1));
+      toast(`${state.spots[id].name}: distanță salvată ${state.spots[id].distanceM} m`);
+    }
+
+    save(true);
+    render();
+  }
+
+
+  function selectSpotView(id){
+    selectedSpotView = id;
+    render();
+  }
+
+  function renderSpots(){
+    selectedSpotView = Math.min(Math.max(0, selectedSpotView || 0), state.spots.length - 1);
+    const selectorHtml = `<div class="spot-mobile-selector">
+      ${state.spots.map(s=>`<button type="button" class="spot-tab-btn ${s.id === selectedSpotView ? "active" : ""}" onclick="APP.selectSpotView(${s.id})">${s.name}</button>`).join("")}
+    </div>`;
+    const el = $("spotsList");
+    el.innerHTML = selectorHtml + state.spots.map(s=>{
+      const fish = eventsForSpot(s.id,"fish").length;
+      const miss = eventsForSpot(s.id,"miss").length;
+      const w = spotWeight(s.id);
+      const h = s.activeMs/3600000;
+      const rate = h>0 ? fish/h : 0;
+      const lastFeed = s.lastFeedAt ? `${Math.floor((now()-s.lastFeedAt)/60000)} min` : "—";
+      const lastHeavyFeed = s.lastHeavyFeedAt ? `${Math.floor((now()-s.lastHeavyFeedAt)/60000)} min` : "—";
+      const lastFish = s.lastFishAt ? `${Math.floor((now()-s.lastFishAt)/60000)} min` : "—";
+      const avgInterval = averageFishIntervalMs(s.id);
+      const lastInterval = lastFishIntervalMs(s.id);
+      const emptyRecasts = recastsSinceLastFish(s.id);
+      const avgRecastToFish = averageRecastToFishMs(s.id);
+      const tactical = spotTacticalText(s);
+      const tacticalClass = emptyRecasts >= 3 ? "warn" : "";
+      return `
+      <div class="spot-card ${s.id===state.activeSpot?"active":"frozen"} ${s.id !== selectedSpotView ? "mobile-hidden" : ""}">
+        <div class="spot-head">
+          <div class="name-row"><div class="badge">${String.fromCharCode(65+s.id)}</div><div><h3>${s.name}</h3><div class="small">${s.id===state.activeSpot?"activ":"înghețat"}</div></div></div>
+          <button class="btn mini ${s.id===state.activeSpot?"ghost":"blue"}" onclick="APP.switchToSpot(${s.id})">${s.id===state.activeSpot?"Activ":"Treci"}</button>
+        </div>
+        <div class="spot-distance-row">
+          <div class="field">
+            <label>Distanță vad</label>
+            <input id="spotDistance_${s.id}" inputmode="decimal" placeholder="ex: 90" value="${s.distanceM || ""}">
+          </div>
+          <button class="btn mini blue" type="button" onclick="APP.saveSpotDistance(${s.id})">Salvează m</button>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>Pești</span><strong>${fish}</strong></div>
+          <div class="metric"><span>Kg</span><strong>${kg(w)}</strong></div>
+          <div class="metric"><span>Distanță</span><strong>${s.distanceM ? `${s.distanceM} m` : "—"}</strong></div>
+          <div class="metric"><span>Ratări</span><strong>${miss}</strong></div>
+          <div class="metric"><span>Timp activ</span><strong>${formatHMS(s.activeMs)}</strong></div>
+          <div class="metric"><span>Pești/oră</span><strong>${rate.toFixed(1)}</strong></div>
+          <div class="metric"><span>Ultima momire</span><strong>${lastFeed}</strong></div>
+          <div class="metric"><span>Nădire grea</span><strong>${lastHeavyFeed}</strong></div>
+          <div class="metric"><span>Media între capturi</span><strong>${shortDuration(avgInterval)}</strong></div>
+          <div class="metric"><span>Ultimul interval</span><strong>${shortDuration(lastInterval)}</strong></div>
+          <div class="metric"><span>Relansări fără pește</span><strong>${emptyRecasts}</strong></div>
+          <div class="metric"><span>Relansare → pește</span><strong>${shortDuration(avgRecastToFish)}</strong></div>
+          <div class="metric"><span>Ultimul pește</span><strong>${lastFish}</strong></div>
+          <div class="metric"><span>Eficiență kg/oră</span><strong>${h>0 ? (w/h).toFixed(1) : "0.0"}</strong></div>
+          <div class="metric"><span>Prag alarmă</span><strong>${alarmThresholdLabel(s.id)}</strong></div>
+        </div>
+        ${s.lastHeavyFeedAt ? `<div class="notice heavy-feed-note">Nădire grea pe ${s.name}: acum ${Math.floor((now()-s.lastHeavyFeedAt)/60000)} min${s.distanceM ? ` • ${s.distanceM} m` : ""}</div>` : ""}
+        <div class="notice ${tacticalClass}">${tactical}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderKeepnets(){
+    const el = $("keepnetsList");
+    const official = totalOfficialWeighed();
+    const current = totalCurrentInKeepnets();
+
+    el.innerHTML = `
+      <div class="weigh-summary">
+        <b>Cântărit oficial:</b> ${kg(official)} kg<br>
+        <b>În juvelnice acum:</b> ${kg(current)} kg<br>
+        <b>Total partidă:</b> ${kg(totalRealKg())} kg
+      </div>
+      ${state.keepnets.map(n=>{
+        const w = netCurrentWeight(n.id);
+        const count = fishEvents().filter(e=>e.netId===n.id).length;
+        const [cls,label] = netStatus(w);
+        const pct = Math.min(100,(w/state.netLimit)*100);
+        return `
+        <div class="keep-card">
+          <div class="keep-head">
+            <div class="name-row"><div class="badge">J${n.id+1}</div><div><h3>${n.name}</h3><div class="small">${count} capturi</div></div></div>
+            <span class="status-tag ${cls}">${label}</span>
+          </div>
+          <div class="bar ${cls}"><i style="width:${pct}%"></i></div>
+          <div class="kg-line"><span>${kg(w)} kg</span><b>${kg(state.netLimit)} kg</b></div>
+          <button class="btn mini weighBtn" type="button" onclick="APP.weighKeepnet(${n.id})">Cântărește</button>
+        </div>`;
+      }).join("")}
+    `;
+  }
+
+
+  function renderMounts(){
+    const el = $("mountsList");
+    if(!el) return;
+    const mounts = getMounts();
+    if(!mounts.length){
+      el.innerHTML = `<div class="empty">Nu ai monturi salvate încă. Salvează combinațiile care merită repetate.</div>`;
+      return;
+    }
+    el.innerHTML = mounts.map(m=>`
+      <div class="mount-card">
+        <div class="spot-head">
+          <div><h3>${m.name || "Montură"}</h3><div class="small">${m.feeder || "method"} • ${m.hook || "cârlig"} • ${m.leader || "forfac"}</div></div>
+          <span class="status-tag ${m.rating === "foarte bună" ? "ok" : (m.rating === "slab" ? "danger" : "warn")}">${m.rating || "test"}</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>Momeală</span><strong>${m.bait || "—"}</strong></div>
+          <div class="metric"><span>Creată</span><strong>${new Date(m.createdAt).toLocaleDateString("ro-RO")}</strong></div>
+          <div class="metric"><span>ID</span><strong>${m.id.slice(0,4)}</strong></div>
+        </div>
+        ${m.notes ? `<div class="notice">${m.notes}</div>` : ""}
+        <div class="log-actions"><button class="btn mini danger" onclick="APP.deleteMount('${m.id}')">Șterge</button></div>
+      </div>`).join("");
+  }
+
+  function updateMountName(){
+    // Monturi personalizate: nu suprascriem numele scris de pescar.
+    return;
+  }
+
+  function saveMount(){
+    if(!guardPro("Monturile salvate")) return;
+    const manualName = $("mountName").value.trim();
+    const fallbackName = [$("mountFeeder").value.trim(), $("mountBait").value.trim(), $("mountHook").value.trim()].filter(Boolean).join(" + ");
+    const name = manualName || fallbackName || "Montură personalizată";
+    const mounts = getMounts();
+    mounts.unshift({
+      id:uid(),
+      createdAt:now(),
+      name,
+      feeder:$("mountFeeder").value,
+      hook:$("mountHook").value,
+      leader:$("mountLeader").value,
+      bait:$("mountBait").value,
+      rating:$("mountRating").value,
+      notes:$("mountNotes").value.trim()
+    });
+    setMounts(mounts.slice(0,80));
+    ["mountName","mountFeeder","mountHook","mountLeader","mountBait","mountNotes"].forEach(id=>{
+      const el = $(id);
+      if(el) el.value = "";
+    });
+    $("mountRating").value = "ok";
+    renderMounts();
+    toast("Montură salvată");
+  }
+
+  function deleteMount(id){
+    if(!confirm("Ștergi această montură?")) return;
+    setMounts(getMounts().filter(m=>m.id!==id));
+    renderMounts();
+    toast("Montură ștearsă");
+  }
+
+  function sessionSummary(st){
+    const fish = (st.events||[]).filter(e=>e.type==="fish");
+    const total = fish.reduce((s,e)=>s+(Number(e.weight)||0),0);
+    return {fish:fish.length, total};
+  }
+
+  function saveCurrentToHistory(){
+    if(!guardPro("Istoricul partidelor")) return;
+    if(!state){ toast("Nu există partidă activă."); return; }
+    const history = getHistory();
+    const snapshot = JSON.parse(JSON.stringify(state));
+    snapshot.savedAt = now();
+    history.unshift(snapshot);
+    setHistory(history.slice(0,60));
+    renderHistory();
+    toast("Partida a fost salvată în istoric");
+  }
+
+  function renderHistory(){
+    const el = $("historyList");
+    if(!el) return;
+    if(!isPro()){
+      el.innerHTML = `<div class="empty">Istoricul este disponibil doar în PRO. În DEMO partida nu poate fi salvată în arhivă.</div>`;
+      return;
+    }
+    const history = getHistory();
+    if(!history.length){
+      el.innerHTML = `<div class="empty">Istoricul este gol. Salvează partidele importante după final.</div>`;
+      return;
+    }
+    el.innerHTML = history.map((h,idx)=>{
+      const sum = sessionSummary(h);
+      return `<div class="history-card">
+        <div class="spot-head">
+          <div><h3>${h.name || "Partidă"}</h3><div class="small">${new Date(h.startedAt || h.savedAt).toLocaleString("ro-RO")} • ${h.sessionType || "concurs"}</div></div>
+          <span class="status-tag ok">${sum.fish} pești</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>Total kg</span><strong>${kg(sum.total)}</strong></div>
+          <div class="metric"><span>Vaduri</span><strong>${(h.spots||[]).length}</strong></div>
+          <div class="metric"><span>Juvelnice</span><strong>${(h.keepnets||[]).length}</strong></div>
+        </div>
+        ${h.setupNotes ? `<div class="notice">${h.setupNotes}</div>` : ""}
+        <div class="log-actions">
+          <button class="btn mini blue" onclick="APP.loadHistorySession(${idx})">Încarcă</button>
+          <button class="btn mini danger" onclick="APP.deleteHistorySession(${idx})">Șterge</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function loadHistorySession(idx){
+    const history = getHistory();
+    if(!history[idx]) return;
+    if(!confirm("Încarci această partidă ca partidă activă? Partida curentă va fi înlocuită.")) return;
+    state = JSON.parse(JSON.stringify(history[idx]));
+    state.lastTick = now();
+    state.spots.forEach(s=>s.activatedAt=null);
+    if(state.spots[state.activeSpot]) state.spots[state.activeSpot].activatedAt = now();
+    save(true); setScreen(true); render(); toast("Partidă încărcată din istoric");
+  }
+
+  function deleteHistorySession(idx){
+    if(!confirm("Ștergi această partidă din istoric?")) return;
+    const history = getHistory();
+    history.splice(idx,1);
+    setHistory(history);
+    renderHistory();
+    toast("Partidă ștearsă din istoric");
+  }
+
+  function clearHistory(){
+    if(!confirm("Ștergi tot istoricul de partide?")) return;
+    setHistory([]); renderHistory(); toast("Istoricul a fost șters");
+  }
+
+  function exportBackup(){
+    const backup = {createdAt:new Date().toISOString(), current:state, history:getHistory(), mounts:getMounts(), settings:readJSON(STORAGE_KEYS.settings,{})};
+    const blob = new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `feeder-control-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Backup JSON exportat");
+  }
+
+  function renderLog(){
+    const el = $("logList");
+    if(!state.events.length){
+      el.innerHTML = `<div class="empty">Nu există evenimente.</div>`;
+      return;
+    }
+    el.innerHTML = state.events.map(e=>{
+      const spot = e.spotId != null && state.spots[e.spotId] ? state.spots[e.spotId].name : "";
+      const kgText = e.type==="fish" ? ` • ${kg(e.weight)} kg • ${state.keepnets[e.netId]?.name || "Juvelnic"}` : "";
+      const edit = e.type==="fish" ? `<button class="btn mini ghost" onclick="APP.openEditFish('${e.id}')">Editează</button>` : "";
+      return `
+      <div class="log-row">
+        <strong>${e.label}${kgText}</strong>
+        <span>${time(e.ts)} ${spot ? "• " + spot : ""}</span>
+        ${edit ? `<div class="log-actions">${edit}</div>` : ""}
+      </div>`;
+    }).join("");
+  }
+
+  function renderAnalysis(){
+    const fish = fishEvents();
+    const total = totalRealKg();
+    const misses = state.events.filter(e=>e.type==="miss").length;
+    const recasts = state.events.filter(e=>e.type==="recast").length;
+    const bestSpot = state.spots
+      .map(s=>({s, fish:eventsForSpot(s.id,"fish").length, kg:spotWeight(s.id), h:s.activeMs/3600000}))
+      .sort((a,b)=>(b.h?b.fish/b.h:0)-(a.h?a.fish/a.h:0))[0];
+
+    const netAlerts = state.keepnets.map(n=>({n,w:netWeight(n.id)})).filter(x=>x.w/state.netLimit>=.8);
+    let conclusion = "Adună mai multe evenimente pentru o concluzie clară.";
+    if(fish.length >= 3 && bestSpot){
+      conclusion = `${bestSpot.s.name} este cel mai eficient vad raportat la timpul activ. Într-o partidă viitoare merită testat mai devreme.`;
+    }
+    if(netAlerts.length){
+      conclusion += ` Atenție la juvelnice: ${netAlerts.map(x=>`${x.n.name} ${kg(x.w)}/${kg(state.netLimit)} kg`).join(", ")}.`;
+    }
+
+    $("analysisBox").innerHTML = `
+      <div class="grid">
+        <div class="panel" style="margin:0">
+          <h2>Rezumat partidă</h2>
+          <div class="metric-grid">
+            <div class="metric"><span>Timp trecut</span><strong>${formatHMS(now()-state.startedAt)}</strong></div>\n            <div class="metric"><span>Timp rămas</span><strong>${formatHMS(Math.max(0,(state.endAt||state.startedAt)-now()))}</strong></div>
+            <div class="metric"><span>Pești</span><strong>${fish.length}</strong></div>
+            <div class="metric"><span>Total kg</span><strong>${kg(total)}</strong></div>
+            <div class="metric"><span>Media pește</span><strong>${fish.length ? kg(total/fish.length) : "0.0"}</strong></div>
+            <div class="metric"><span>Ratări</span><strong>${misses}</strong></div>
+            <div class="metric"><span>Relansări</span><strong>${recasts}</strong></div>
+            <div class="metric"><span>Pregătire medie</span><strong>${shortDuration(averagePrepTime())}</strong></div>
+            <div class="metric"><span>Ultima pregătire</span><strong>${shortDuration(lastPrepTime())}</strong></div>
+            <div class="metric"><span>Pregătire ratări</span><strong>${shortDuration(averageMissPrepTime())}</strong></div>
+            <div class="metric"><span>Ultima ratare</span><strong>${shortDuration(lastMissPrepTime())}</strong></div>
+            <div class="metric"><span>Alarme relansare</span><strong>${Array.isArray(state.alarmHistory) ? state.alarmHistory.length : 0}</strong></div>
+          </div>
+        </div>
+        <div class="panel" style="margin:0">
+          <h2>Concluzie automată</h2>
+          <p class="notice">${conclusion}</p>
+        </div>
+      </div>`;
+  }
+
+  function fillNetSelects(){
+    if(!state) return;
+    const options = [`<option value="auto">Auto</option>`].concat(state.keepnets.map(n=>`<option value="${n.id}">${n.name} — ${kg(netWeight(n.id))}/${kg(state.netLimit)} kg</option>`)).join("");
+    $("fishNetSelect").innerHTML = options;
+    $("editFishNet").innerHTML = state.keepnets.map(n=>`<option value="${n.id}">${n.name}</option>`).join("");
+  }
+
+  function switchSpot(id){
+    if(!state || id===state.activeSpot) return;
+    if(state.pendingRecast){
+      toast(state.pendingRecastReason === "miss" ? "Ai o ratare salvată. Apasă întâi Relansare." : "Ai o captură salvată. Apasă întâi Relansare.");
+      return;
+    }
+    const t = now();
+    const old = currentSpot();
+    if(old.activatedAt){
+      old.activeMs += t - state.lastTick;
+      old.activatedAt = null;
+    }
+    state.activeSpot = id;
+    selectedSpotView = id;
+    state.spots[id].activatedAt = t;
+    state.lastTick = t;
+    addEvent("switch", `Schimbare pe ${state.spots[id].name}`);
+    toast(`Ai trecut pe ${state.spots[id].name}`);
+  }
+
+  function recast(){
+    const s = currentSpot();
+    const t = now();
+    state.lastAlarmKey = null;
+    if(state.pendingRecast && state.pendingRecastSince){
+      const prep = t - state.pendingRecastSince;
+      if(!Array.isArray(state.prepTimes)) state.prepTimes = [];
+      if(!Array.isArray(state.missPrepTimes)) state.missPrepTimes = [];
+      const reason = state.pendingRecastReason === "miss" ? "miss" : "fish";
+      if(reason === "miss"){
+        state.missPrepTimes.push(prep);
+      }else{
+        state.prepTimes.push(prep);
+      }
+      state.pendingRecast = false;
+      state.pendingRecastSince = null;
+      state.pendingRecastReason = null;
+      s.lastRecastAt = t;
+      addEvent("recast", reason === "miss" ? `Relansare după ratare pe ${s.name}` : `Relansare după captură pe ${s.name}`, {prepMs:prep, prepReason:reason});
+      toast(`Relansare salvată. Pregătire: ${shortDuration(prep)}`);
+      return;
+    }
+    state.pendingRecast = false;
+    state.pendingRecastSince = null;
+    state.pendingRecastReason = null;
+    s.lastRecastAt = t;
+    addEvent("recast", `Relansare pe ${s.name}`);
+    toast("Relansare salvată");
+  }
+
+  function miss(){
+    const t = now();
+    state.pendingRecast = true;
+    state.pendingRecastSince = t;
+    state.pendingRecastReason = "miss";
+    addEvent("miss", `Trăsătură ratată`);
+    toast("Ratare salvată. Apasă Relansare după ce lansezi din nou.");
+  }
+
+
+
+  function feed(){
+    const s = currentSpot();
+    s.lastFeedAt = now();
+    addEvent("feed", `Momire pe ${s.name}`);
+    toast("Momire salvată");
+  }
+
+  function openFish(){
+    const hookedAt = now();
+    state.fishHookedAt = hookedAt;
+    const s = currentSpot();
+    state.fishHookedRecastElapsed = s && s.lastRecastAt ? hookedAt - s.lastRecastAt : null;
+    save(false);
+
+    selectedWeight = 1;
+    $("fishCustomKg").value = "";
+    document.querySelectorAll("#weightGrid .btn").forEach(b=>b.classList.remove("ok"));
+    const first = document.querySelector("#weightGrid .btn[data-w='1']");
+    if(first) first.classList.add("ok");
+    fillNetSelects();
+    openModal("fishModal");
+  }
+
+
+  function cancelFishModal(){
+    if(state){
+      state.fishHookedAt = null;
+      state.fishHookedRecastElapsed = null;
+      save(false);
+    }
+    closeModal("fishModal");
+    render();
+  }
+
+
+  function saveLostFish(){
+    if(!state) return;
+
+    const fishTs = state.fishHookedAt || now();
+    const s = currentSpot();
+
+    if(s){
+      s.lastFishAt = fishTs;
+    }
+
+    addEvent("miss", `Pește scăpat / ratat după trăsătură`, {
+      hookedAt:fishTs,
+      lostAfterHook:true,
+      recastElapsed:state.fishHookedRecastElapsed || null
+    });
+
+    state.pendingRecast = true;
+    state.pendingRecastSince = fishTs;
+    state.pendingRecastReason = "miss";
+    state.fishHookedAt = null;
+    state.fishHookedRecastElapsed = null;
+
+    closeModal("fishModal");
+    toast("Ratat / scăpat salvat. Apasă Relansare după ce lansezi din nou.");
+    save(true);
+    render();
+  }
+
+  function saveFish(){
+    const custom = parseFloat($("fishCustomKg").value);
+    const weight = custom > 0 ? custom : selectedWeight;
+    if(!weight || weight <= 0){ toast("Alege o greutate validă."); return; }
+    let netVal = $("fishNetSelect").value;
+    let netId = netVal==="auto" ? chooseNet(weight) : Number(netVal);
+    const wBefore = netWeight(netId);
+    const n = state.keepnets[netId];
+    const s = currentSpot();
+    const fishTs = state.fishHookedAt || now();
+    s.lastFishAt = fishTs;
+    state.pendingRecast = true;
+    state.pendingRecastSince = fishTs;
+    state.pendingRecastReason = "fish";
+    state.fishHookedAt = null;
+    state.fishHookedRecastElapsed = null;
+    const over = wBefore + weight > state.netLimit;
+    state.events.unshift({
+      id:uid(), type:"fish", ts:fishTs, spotId:state.activeSpot,
+      label:`Captură pe ${s.name}`, weight:Number(weight), netId
+    });
+    save(true);
+    render();
+    closeModal("fishModal");
+    toast(over ? `Atenție: ${n.name} depășește limita! Apasă Relansare după ce lansezi.` : `Captură salvată în ${n.name}. Apasă Relansare după ce lansezi.`);
+  }
+
+  function saveNote(){
+    const txt = $("noteText").value.trim();
+    if(!txt){ toast("Scrie o notiță."); return; }
+    addEvent("note", `Notiță: ${txt}`);
+    $("noteText").value = "";
+    closeModal("noteModal");
+    toast("Notiță salvată");
+  }
+
+  function openEditFish(id){
+    const e = state.events.find(x=>x.id===id);
+    if(!e) return;
+    $("editEventId").value = id;
+    $("editFishKg").value = e.weight;
+    $("editFishNet").value = e.netId;
+    openModal("editFishModal");
+  }
+
+  function saveEditFish(){
+    const id = $("editEventId").value;
+    const e = state.events.find(x=>x.id===id);
+    if(!e) return;
+    const w = parseFloat($("editFishKg").value);
+    if(!w || w<=0){ toast("Greutate invalidă."); return; }
+    e.weight = w;
+    e.netId = Number($("editFishNet").value);
+    save(true); render(); closeModal("editFishModal"); toast("Captură actualizată");
+  }
+
+  function deleteFish(){
+    const id = $("editEventId").value;
+    if(!confirm("Ștergi această captură?")) return;
+    state.events = state.events.filter(e=>e.id!==id);
+    save(true); render(); closeModal("editFishModal"); toast("Captură ștearsă");
+  }
+
+  function nextSpot(){
+    const next = (state.activeSpot + 1) % state.spots.length;
+    switchSpot(next);
+  }
+
+  function exportCSV(){
+    if(!guardPro("Exportul CSV")) return;
+    if(!state) return;
+    const rows = [["ora","tip","vad","greutate_kg","juvelnic","pregatire_dupa_eveniment","motiv_pregatire","descriere"]];
+    [...state.events].reverse().forEach(e=>{
+      const spot = e.spotId != null && state.spots[e.spotId] ? state.spots[e.spotId].name : "";
+      const net = e.netId != null && state.keepnets[e.netId] ? state.keepnets[e.netId].name : "";
+      rows.push([new Date(e.ts).toLocaleString("ro-RO"), e.type, spot, e.weight || "", net, e.prepMs ? shortDuration(e.prepMs) : "", e.prepReason || "", e.label.replaceAll('"',"'")]);
+    });
+    const csv = rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `feeder-session-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("CSV exportat");
+  }
+
+  function resetAll(){
+    if(!confirm("Ștergi partida curentă? Datele salvate local vor fi resetate.")) return;
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(STORAGE_KEYS.current);
+    state = null;
+    if(ticker) clearInterval(ticker);
+    setScreen(false);
+    updateTop();
+    toast("Partida a fost resetată");
+  }
+
+  function startFromSetup(){
+    const limitSel = $("setupLimit").value;
+    const netLimit = limitSel==="custom" ? parseFloat($("setupCustomLimit").value) : parseFloat(limitSel);
+    if(!netLimit || netLimit <= 0){ toast("Setează o limită validă pentru juvelnic."); return; }
+    let durationMin = parseInt($("setupDuration").value,10);
+    if(!durationMin || durationMin <= 0){ toast("Setează durata concursului în minute."); return; }
+    if(!isPro()){
+      durationMin = Math.min(durationMin, 30);
+      $("setupDuration").value = durationMin;
+      $("setupSpots").value = "1";
+      $("setupKeepnets").value = "1";
+    }
+    state = defaultState({
+      name:$("setupName").value.trim() || "Feeder Session",
+      durationMin,
+      spots:isPro() ? Number($("setupSpots").value) : 1,
+      spotDistances:getSetupSpotDistances(),
+      heavyFeedTimes:getSetupHeavyFeedTimes(),
+      keepnets:isPro() ? Number($("setupKeepnets").value) : 1,
+      netLimit,
+      recastMin:Number($("setupRecast").value),
+      autoNet:$("setupAutoNet").value==="1",
+      alarmMode:$("setupAlarm").value,
+      alarmSound:$("setupAlarmSound").value,
+      sessionType:$("setupSessionType").value,
+      setupNotes:$("setupNotes").value.trim(),
+      defaultRecastMin:Number($("setupDefaultRecast").value)
+    });
+    writeJSON(STORAGE_KEYS.settings, {
+      name:$("setupName").value.trim(),
+      durationMin,
+      spots:Number($("setupSpots").value),
+      spotDistances:getSetupSpotDistances(),
+      heavyFeedTimes:getSetupHeavyFeedTimes(),
+      keepnets:Number($("setupKeepnets").value),
+      netLimit,
+      recastMin:Number($("setupRecast").value),
+      alarmMode:$("setupAlarm").value,
+      alarmSound:$("setupAlarmSound").value,
+      sessionType:$("setupSessionType").value,
+      defaultRecastMin:Number($("setupDefaultRecast").value)
+    });
+    save(true);
+    setScreen(true);
+    render();
+    toast("Partidă începută");
+  }
+
+  function restore(){
+    const saved = load();
+    if(!saved){ toast("Nu există partidă salvată."); return; }
+    state = saved;
+    if(!state.durationMin){ state.durationMin = 360; }
+    if(!state.endAt){ state.endAt = state.startedAt + state.durationMin * 60000; }
+    if(!Array.isArray(state.prepTimes)){ state.prepTimes = []; }
+    if(!Array.isArray(state.missPrepTimes)){ state.missPrepTimes = []; }
+    if(typeof state.pendingRecast !== "boolean"){ state.pendingRecast = false; }
+    if(!("pendingRecastSince" in state)){ state.pendingRecastSince = null; }
+    if(!("pendingRecastReason" in state)){ state.pendingRecastReason = null; }
+    if(!("fishHookedAt" in state)){ state.fishHookedAt = null; }
+    if(!("fishHookedRecastElapsed" in state)){ state.fishHookedRecastElapsed = null; }
+    if(!state.alarmMode){ state.alarmMode = "adaptive"; }
+    if(!state.alarmSound || state.alarmSound === "short" || state.alarmSound === "double"){ state.alarmSound = "long"; }
+    if(!("lastAlarmKey" in state)){ state.lastAlarmKey = null; }
+    if(!Array.isArray(state.alarmHistory)){ state.alarmHistory = []; }
+    const t = now();
+    state.lastTick = t;
+    state.spots.forEach(s=>{
+      s.activatedAt = null;
+      if(!("distanceM" in s)) s.distanceM = null;
+      if(!("lastHeavyFeedAt" in s)) s.lastHeavyFeedAt = null;
+    });
+    if(state.spots[state.activeSpot]) state.spots[state.activeSpot].activatedAt = t;
+    setScreen(true);
+    render();
+    toast("Partidă restaurată");
+  }
+
+  function initWeights(){
+    const weights = [0.3,0.5,0.8,1,1.5,2,2.5,3,4];
+    $("weightGrid").innerHTML = weights.map(w=>`<button class="btn mini secondary" data-w="${w}">${w} kg</button>`).join("");
+    $("weightGrid").addEventListener("click", e=>{
+      const b = e.target.closest("button[data-w]");
+      if(!b) return;
+      selectedWeight = parseFloat(b.dataset.w);
+      $("fishCustomKg").value = "";
+      document.querySelectorAll("#weightGrid .btn").forEach(x=>x.classList.remove("ok"));
+      b.classList.add("ok");
+      renderLiveKeepnet();
+    });
+  }
+
+
+  function markSessionFinished(){
+    if(!state || state.finished) return;
+    state.finished = true;
+    state.running = false;
+    state.timeExpiredAlert = true;
+    save(true);
+    render();
+    toast("Partida s-a terminat. Salvează în istoric sau resetează.");
+  }
+
+  function resetCurrentSession(){
+    const ok = confirm("Sigur resetezi partida curentă? Datele nesalvate în istoric se șterg.");
+    if(!ok) return;
+    localStorage.removeItem(STORAGE_KEYS.current);
+    state = defaultState({
+      name:"Feeder Session",
+      durationMin:Number($("setupDuration")?.value || 360),
+      spots:Number($("setupSpots")?.value || 3),
+      keepnets:Number($("setupKeepnets")?.value || 1),
+      netLimit:Number($("setupLimit")?.value === "custom" ? $("setupCustomLimit")?.value || 25 : $("setupLimit")?.value || 25),
+      recastMin:Number($("setupRecast")?.value || 5),
+      autoNet:$("setupAutoNet")?.value==="1",
+      alarmMode:$("setupAlarm")?.value || "long",
+      alarmSound:$("setupAlarmSound")?.value || "long",
+      type:$("setupType")?.value || "antrenament",
+      notes:$("setupNotes")?.value || ""
+    });
+    state.finished = false;
+    setScreen(true);
+    save(true);
+    render();
+    toast("Partidă resetată");
+  }
+
+  function bind(){
+    document.querySelectorAll("[data-close]").forEach(btn=>{
+      btn.addEventListener("click",()=>closeModal(btn.dataset.close));
+    });
+
+    document.addEventListener("click", unlockAudio, {once:true});
+    const setupSpotsDistanceBind = $("setupSpots");
+    if(setupSpotsDistanceBind){
+      setupSpotsDistanceBind.addEventListener("change", ()=>{ renderSetupSpotDistances(); renderSetupMomitTop(); });
+    }
+
+    const testAlarmBtn = $("testAlarmBtn");
+    if(testAlarmBtn) testAlarmBtn.addEventListener("click", testAlarm);
+
+
+    $("activateLicenseBtn").addEventListener("click", activateLicense);
+    $("copyDeviceBtn").addEventListener("click", copyDeviceId);
+    $("contactLicenseBtn").addEventListener("click", contactForLicense);
+    $("removeLicenseBtn").addEventListener("click", removeLicense);
+    ["setupDuration","setupSpots","setupKeepnets"].forEach(id=>{
+      const el = $(id);
+      if(el) el.addEventListener("change", applyDemoUIRules);
+    });
+
+    $("setupLimit").addEventListener("change",()=> $("customLimitWrap").style.display = $("setupLimit").value==="custom" ? "block" : "none");
+    $("startBtn").addEventListener("click", startFromSetup);
+    $("restoreBtn").addEventListener("click", restore);
+    $("recastBtn").addEventListener("click", recast);
+    $("fishBtn").addEventListener("click", openFish);
+    $("feedBtn").addEventListener("click", feed);
+    $("switchBtn").addEventListener("click", nextSpot);
+    $("noteBtn").addEventListener("click",()=>openModal("noteModal"));
+    $("saveFishBtn").addEventListener("click", saveFish);
+    $("lostFishBtn").addEventListener("click", saveLostFish);
+    $("saveNoteBtn").addEventListener("click", saveNote);
+    $("saveEditFishBtn").addEventListener("click", saveEditFish);
+    $("deleteFishBtn").addEventListener("click", deleteFish);
+    $("exportBtn").addEventListener("click", exportCSV);
+    $("resetBtn").addEventListener("click", resetAll);
+$("saveMountBtn").addEventListener("click", saveMount);
+    $("saveHistoryBtn").addEventListener("click", saveCurrentToHistory);
+    const resetSessionBtn = $("resetSessionBtn");
+    if(resetSessionBtn) resetSessionBtn.addEventListener("click", resetCurrentSession);
+    $("clearHistoryBtn").addEventListener("click", clearHistory);
+    $("exportBackupBtn").addEventListener("click", exportBackup);
+
+    document.querySelectorAll(".tab").forEach(tab=>{
+      tab.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+        tab.classList.add("active");
+        $("tab"+tab.dataset.tab).classList.add("active");
+        render();
+      });
+    });
+  }
+
+  window.APP = {switchToSpot:switchSpot, openEditFish, deleteMount, loadHistorySession, deleteHistorySession, weighKeepnet, saveSpotDistance, cancelFishModal, markSetupHeavyFeed, clearSetupHeavyFeed, selectSpotView, renderSetupMomitTop, saveLostFish};
+
+  initWeights();
+  bind();
+  renderSetupSpotDistances();
+  renderSetupMomitTop();
+  renderSetupSpotDistances();
+  renderPrestartMomirePanel();
+  renderSetupSpotDistances();
+  updateTop();
+  renderMounts();
+  renderHistory();
+
+  if(load()){
+    $("restoreBtn").disabled = false;
+  }else{
+    $("restoreBtn").disabled = true;
+  }
+})();
+</script>
+</body>
+</html>
